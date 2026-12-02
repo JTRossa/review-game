@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Box Blast Review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&family=Bungee&display=swap" rel="stylesheet">
 <style>
 /* VOICE: classroom game show on a projector, loud but tidy, readable from the back row
    IDEA: the old PowerPoint "bomb" board: a wall of sealed numbered crates, one hides a bomb
@@ -180,6 +180,262 @@ textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospa
 .fail{display:block;max-width:min(100%,360px);max-height:220px;border-radius:12px;margin:12px auto 0;background:#000}
 .ov.vid{background:#000;z-index:9;cursor:pointer}.ov.vid video{max-width:100vw;max-height:100vh}
 .endvid{display:block;width:min(100%,640px);border-radius:14px;margin:18px auto 0;box-shadow:0 20px 60px #000a;background:#000}
+
+/* ---------- Neon City theme: an original 80s synthwave night city, with chunky block crates ---------- */
+:root[data-look=neon]{--navy:#2b0b52;--deep:#0d0221;--orange:#ff2a6d;--gold:#ffc300;--teal:#00a3b4;--bteal:#7b2ff7;--muted:#b9a7e0;--cardink:#22113d}
+[data-look=neon] body{background:linear-gradient(#0d0221 0%,#261447 45%,#5b1a6e 72%,#ff2a6d 100%) fixed}
+[data-look=neon] body::before{content:"";position:fixed;left:50%;bottom:24vh;width:min(46vw,460px);aspect-ratio:1;translate:-50% 0;border-radius:50%;
+  background:repeating-linear-gradient(#0000 0 62%,#261447 62% 66%,#0000 66% 72%,#261447 72% 76%,#0000 76% 81%,#261447 81% 85%,#0000 85% 89%,#261447 89% 92%),linear-gradient(#ffd319,#ff901f 45%,#ff2975 80%);
+  box-shadow:0 0 80px #ff2a6d88;z-index:-2;pointer-events:none}
+[data-look=neon] body::after{content:"";position:fixed;inset:auto 0 0 0;height:28vh;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#00f0ff55 0 2px,#0000 2px 80px),repeating-linear-gradient(#0000 0 34px,#00f0ff55 34px 36px),linear-gradient(#0d0221,#1a0636);
+  transform:perspective(300px) rotateX(55deg);transform-origin:50% 0;animation:gridrun 2.4s linear infinite;border-top:2px solid #00f0ff}
+@keyframes gridrun{to{background-position:0 0,0 36px,0 0}}
+[data-look=neon] h1,[data-look=neon] .top .t,[data-look=neon] .end h1{font-family:Bungee,Mulish,sans-serif;font-weight:400;letter-spacing:.02em}
+[data-look=neon] .hero h1,[data-look=neon] .end h1{color:#fff;text-shadow:0 0 6px #fff,0 0 18px #ff2a6d,0 0 40px #ff2a6d}
+[data-look=neon] .hero h1 span,[data-look=neon] .top .t span{color:#00f0ff;text-shadow:0 0 10px #00f0ff}
+[data-look=neon] .box,[data-look=neon] .team,[data-look=neon] .banner{background:#0d0221cc;border:1px solid #ff2a6d55;backdrop-filter:blur(4px)}
+[data-look=neon] .team.on{box-shadow:0 0 0 2px var(--c),0 0 22px var(--c)}
+[data-look=neon] .btn{border-radius:4px;box-shadow:0 0 14px #ff2a6d99}
+[data-look=neon] .crate .f,[data-look=neon] .crate .b{border-radius:4px}
+[data-look=neon] .crate .f{background:linear-gradient(135deg,#3ee8ff 0 50%,#16b8d6 50%);color:#1a0636;font-family:Bungee,Mulish,sans-serif;font-weight:400;
+  box-shadow:inset 0 -8px 0 #0b7f99,inset 8px 0 0 #7ff4ff,inset -8px 0 0 #0e9cb8,0 6px 0 #05475a,0 0 18px #00f0ff66}
+[data-look=neon] .crate .f::after{inset:12px;border:3px solid #1a063622;border-radius:2px}
+[data-look=neon] .crate.pickable:hover .f{background:linear-gradient(135deg,#ff6fa0 0 50%,#ff2a6d 50%);box-shadow:inset 0 -8px 0 #b3134a,inset 8px 0 0 #ff9cbf,inset -8px 0 0 #d61c5a,0 6px 0 #6e0a2c,0 0 24px #ff2a6d}
+[data-look=neon] .card{border-radius:6px;box-shadow:0 0 0 2px #ff2a6d,0 0 40px #ff2a6d88,0 20px 60px #000a}
+[data-look=neon] .opt{border-radius:4px}
+/* neon suspense: sign + spinning block, or block smash */
+.sus-neonsign,.sus-blocksmash{background:linear-gradient(#0d0221 0%,#261447 55%,#7a1a6e 100%)}
+.sus-neonsign .city,.sus-blocksmash .city{position:fixed;inset:auto 0 0 0;height:34vh;background:
+  linear-gradient(#0000 0 0) ,repeating-linear-gradient(90deg,#00f0ff44 0 2px,#0000 2px 70px);transform:perspective(260px) rotateX(58deg);transform-origin:50% 0;border-top:3px solid #ff2a6d;box-shadow:0 -10px 40px #ff2a6d66;animation:gridrun 1s linear infinite}
+.neon{font:400 clamp(34px,6vw,82px)/1 Bungee,Mulish,sans-serif;color:#fff;text-shadow:0 0 6px #fff,0 0 20px #ff2a6d,0 0 46px #ff2a6d,0 0 90px #ff2a6d;animation:flick 1.6s steps(1) forwards}
+.neon.c{text-shadow:0 0 6px #fff,0 0 20px #00f0ff,0 0 46px #00f0ff,0 0 90px #00f0ff;animation-delay:.5s;opacity:0}
+@keyframes flick{0%{opacity:0}8%{opacity:1}12%{opacity:.15}18%{opacity:1}26%{opacity:.3}30%,100%{opacity:1}}
+.cube{margin:34px 0;width:clamp(130px,16vw,200px);aspect-ratio:1;position:relative;transform-style:preserve-3d;animation:cubespin var(--d) cubic-bezier(.3,0,.2,1) forwards}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(44px,6vw,80px) Bungee,sans-serif;color:#1a0636;background:linear-gradient(135deg,#3ee8ff 0 50%,#16b8d6 50%);box-shadow:inset 0 0 0 8px #0b7f99,0 0 30px #00f0ff88}
+.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes cubespin{0%{transform:rotateX(-20deg) rotateY(0)}85%{transform:rotateX(-20deg) rotateY(1080deg)}100%{transform:rotateX(0) rotateY(1080deg) scale(1.2)}}
+.sus-blocksmash .bk{width:clamp(160px,20vw,240px);aspect-ratio:1;position:relative;animation:rumble calc(var(--d) - .5s) cubic-bezier(.6,0,1,1) forwards}
+.sus-blocksmash .bk i{position:absolute;width:33.4%;height:33.4%;background:linear-gradient(135deg,#ff6fa0 0 50%,#ff2a6d 50%);box-shadow:inset 0 0 0 5px #b3134a;
+  left:calc(var(--x)*33.3%);top:calc(var(--y)*33.3%);animation:fly .9s cubic-bezier(.2,.6,.4,1) calc(var(--d) - .55s) forwards}
+.sus-blocksmash .bk b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(50px,7vw,96px) Bungee,sans-serif;color:#fff;text-shadow:0 0 18px #ff2a6d;z-index:2;animation:fadeout .2s linear calc(var(--d) - .55s) forwards}
+@keyframes fly{to{transform:translate(calc((var(--x) - 1)*60vw),calc((var(--y) - 1.4)*70vh)) rotate(calc((var(--x) - 1)*540deg + 90deg)) scale(.4);opacity:0}}
+@keyframes fadeout{to{opacity:0}}
+.sus-blocksmash .crack{position:absolute;inset:0;background:linear-gradient(115deg,#0000 47%,#fff 48% 49%,#0000 50%),linear-gradient(35deg,#0000 55%,#fff 56% 57%,#0000 58%);opacity:0;z-index:3;animation:fadein .1s linear calc(var(--d) - 1.1s) forwards}
+@keyframes fadein{to{opacity:.9}}
+/* ---------- Neon City game scenes (original blocky characters, 80s neon, nobody gets hurt) ---------- */
+.scn{position:fixed;inset:0;overflow:hidden;--u:min(1.05vw,1.85vh);font-family:Bungee,Mulish,sans-serif}
+.scn .cap{position:absolute;top:3vh;left:0;right:0;text-align:center;font:400 clamp(18px,2.4vw,32px) Bungee,Mulish,sans-serif;color:#fff;text-shadow:0 0 8px #000,0 0 18px #ff2a6d;z-index:20}
+.av{position:absolute;width:calc(var(--u)*10);height:calc(var(--u)*16);transform-origin:50% 100%;z-index:6}
+.av i{position:absolute;display:block}
+.av .hd{left:calc(var(--u)*3);top:0;width:calc(var(--u)*4);height:calc(var(--u)*4);background:#ffcf9e;border-radius:calc(var(--u)*.5);box-shadow:inset calc(var(--u)*-.4) calc(var(--u)*-.4) 0 #e9a877}
+.av .hd::before{content:"";position:absolute;left:calc(var(--u)*.3);right:calc(var(--u)*.3);top:calc(var(--u)*1.1);height:calc(var(--u)*1);background:#14082a;border-radius:calc(var(--u)*.2);box-shadow:0 0 calc(var(--u)*.4) #00f0ff}
+.av .hd::after{content:"";position:absolute;left:calc(var(--u)*1.2);width:calc(var(--u)*1.6);bottom:calc(var(--u)*.5);height:calc(var(--u)*.6);border-bottom:calc(var(--u)*.35) solid #7a2b2b;border-radius:0 0 calc(var(--u)*1) calc(var(--u)*1)}
+.av .tr{left:calc(var(--u)*2);top:calc(var(--u)*4);width:calc(var(--u)*6);height:calc(var(--u)*6);background:#ff2a6d;color:#ffd319;font:400 calc(var(--u)*4)/calc(var(--u)*6) Bungee,sans-serif;text-align:center;box-shadow:inset calc(var(--u)*-.6) 0 0 #d61c5a}
+.av .al,.av .ar{top:calc(var(--u)*4);width:calc(var(--u)*2);height:calc(var(--u)*6);background:linear-gradient(#ff2a6d 0 35%,#ffcf9e 35%);transform-origin:50% calc(var(--u)*1)}
+.av .al{left:0}.av .ar{right:0}
+.av .ll,.av .lr{top:calc(var(--u)*10);width:calc(var(--u)*3);height:calc(var(--u)*6);background:#5b2a9e;transform-origin:50% 0;box-shadow:inset 0 calc(var(--u)*-1) 0 #2a1150}
+.av .ll{left:calc(var(--u)*2)}.av .lr{left:calc(var(--u)*5)}
+.av.walk .al,.av.walk .lr{animation:sw .3s infinite alternate}.av.walk .ar,.av.walk .ll{animation:sw .3s infinite alternate-reverse}
+@keyframes sw{from{rotate:-28deg}to{rotate:28deg}}
+@keyframes armsup{to{rotate:180deg}}
+@keyframes flail{from{rotate:-150deg}to{rotate:-40deg}}
+@keyframes popin{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes out{to{opacity:0}}
+@keyframes hop{50%{translate:0 calc(var(--u)*-4)}}
+.tagbox{display:grid;place-items:center;font:400 calc(var(--u)*6) Bungee,sans-serif;color:#1a0636;background:linear-gradient(135deg,#3ee8ff 0 50%,#16b8d6 50%);box-shadow:inset 0 0 0 calc(var(--u)*.8) #0b7f99,0 0 24px #00f0ff88}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;left:calc(var(--r)*100%);top:calc(var(--r2)*60%);opacity:.8;animation:tw 1s infinite alternate calc(var(--r)*1s)}
+@keyframes tw{to{opacity:.2}}
+
+/* 1 heist */
+.heist{background:repeating-linear-gradient(#2c1046 0 calc(var(--u)*4),#1d0a31 calc(var(--u)*4) calc(var(--u)*4.5)),#1d0a31}
+.heist .sign{position:absolute;left:8%;top:14%;font-size:calc(var(--u)*7);color:#fff;text-shadow:0 0 8px #3ee86b,0 0 24px #3ee86b;animation:flick 2s steps(1) infinite}
+.heist .floor{position:absolute;inset:75% 0 0 0;background:#12061f;border-top:3px solid #ff2a6d;box-shadow:0 -6px 30px #ff2a6d66}
+.safe{position:absolute;left:58%;bottom:25%;width:calc(var(--u)*19);height:calc(var(--u)*19);background:#4d5a6b;box-shadow:inset 0 0 0 calc(var(--u)*1) #2f3845,0 0 40px #00f0ff44;perspective:700px}
+.safe .inside{position:absolute;inset:calc(var(--u)*1.5);background:radial-gradient(#ffd31988,#3a2408 70%)}
+.safe .door{position:absolute;inset:calc(var(--u)*1.5);background:linear-gradient(135deg,#9aa8b8,#6c7888);transform-origin:0 50%;animation:dooropen .5s ease-out 3.8s forwards;z-index:3;display:grid;place-items:center}
+.safe .door b{position:absolute;top:calc(var(--u)*1);left:calc(var(--u)*1.4);font:400 calc(var(--u)*5) Bungee,sans-serif;color:#1a0636}
+.safe .dial{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;background:radial-gradient(#dde 0 28%,#9aa 30% 100%);border:calc(var(--u)*.7) solid #3d4552;animation:dial 1.3s ease-in-out 2.4s both}
+.safe .dial::after{content:"";position:absolute;left:50%;top:calc(var(--u)*.4);width:calc(var(--u)*.6);height:calc(var(--u)*2.4);background:#ff2a6d;translate:-50% 0}
+@keyframes dial{30%{rotate:220deg}55%{rotate:70deg}80%{rotate:300deg}100%{rotate:270deg}}
+@keyframes dooropen{to{transform:rotateY(-108deg)}}
+.cash{position:absolute;left:50%;top:50%;font:400 calc(var(--u)*4) Bungee,sans-serif;color:#3ee86b;text-shadow:0 0 10px #3ee86b;opacity:0;z-index:4;animation:cashfly 1.1s ease-out calc(3.95s + var(--i)*.04s) forwards}
+@keyframes cashfly{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc((var(--r) - .7)*70vw),calc(-25vh - var(--r2)*40vh)) rotate(calc(var(--r)*720deg))}}
+.heist .av{left:-14%;bottom:25%;rotate:6deg;animation:sneak 2.2s linear forwards}
+.heist .av .ll{animation:sw .3s 7 alternate-reverse}.heist .av .lr{animation:sw .3s 7 alternate}
+.heist .av .al{animation:sw .3s 7 alternate,armsup .3s 4s forwards}.heist .av .ar{animation:sw .3s 7 alternate-reverse,armsup .3s 4s forwards}
+@keyframes sneak{to{left:42%;rotate:0deg}}
+.heist .bang{position:absolute;left:calc(42% + calc(var(--u)*3));bottom:calc(25% + calc(var(--u)*18));font-size:calc(var(--u)*7);color:#ffd319;text-shadow:0 0 12px #ffd319;opacity:0;animation:popin .35s 2.4s both,out .2s 3.4s forwards}
+
+/* 2 obby */
+.obby{background:linear-gradient(#1a0636,#4b1670 60%,#ff2a6d)}
+.obby .lava{position:absolute;inset:82% 0 0 0;background:repeating-radial-gradient(circle at 30% 0,#ffd319 0 calc(var(--u)*1),#ff6a00 calc(var(--u)*1) calc(var(--u)*3),#ff2a6d calc(var(--u)*3) calc(var(--u)*5));box-shadow:0 -10px 50px #ff6a00;animation:lava 1s linear infinite}
+@keyframes lava{to{background-position:calc(var(--u)*10) 0}}
+.obby .plat{position:absolute;bottom:30%;width:14%;height:5%;background:linear-gradient(#3ee8ff,#16b8d6);box-shadow:inset 0 calc(var(--u)*-.8) 0 #0b7f99,0 0 20px #00f0ff88}
+.obby .p1{left:4%}.obby .p2{left:26%}.obby .p3{left:48%}
+.obby .goal{position:absolute;left:72%;bottom:18%;width:16%;height:28%}
+.obby .av{left:8%;bottom:35%;animation:obbypath 4.6s linear forwards}
+.obby .av .al,.obby .av .ar{animation:flail .14s 6 alternate 3.45s,armsup .3s 4.4s forwards}
+@keyframes obbypath{0%,15%{left:8%;bottom:35%;rotate:0deg}22%{left:19%;bottom:52%}29%,37%{left:30%;bottom:35%}44%{left:41%;bottom:52%}51%,59%{left:52%;bottom:35%}66%{left:64%;bottom:62%}74%{left:71%;bottom:46%;rotate:0deg}78%{rotate:-28deg}82%{rotate:22deg}86%{rotate:-18deg}90%{rotate:10deg}94%,100%{left:75%;bottom:46%;rotate:0deg}}
+
+/* 3 drive */
+.drive{background:linear-gradient(#0d0221 0%,#261447 40%,#a12a7a 68%,#ff8c42 75%)}
+.drive .sun{position:absolute;left:50%;top:22%;width:calc(var(--u)*34);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:repeating-linear-gradient(#0000 0 60%,#a12a7a 60% 64%,#0000 64% 72%,#a12a7a 72% 77%,#0000 77% 84%,#a12a7a 84% 90%),linear-gradient(#ffd319,#ff2975)}
+.drive .road{position:absolute;inset:70% 0 0 0;background:repeating-linear-gradient(90deg,#00f0ff66 0 2px,#0000 2px 70px),#1a0636;transform:perspective(260px) rotateX(50deg);transform-origin:50% 0;border-top:3px solid #ff2a6d}
+.drive .palms{position:absolute;inset:0;animation:scroll 3.4s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes scroll{from{translate:120vw 0}to{translate:0 0}}
+.palm{position:absolute;bottom:30%;width:calc(var(--u)*1.4);height:calc(var(--u)*19);background:#14052a;border-radius:calc(var(--u)*1)}
+.palm i{position:absolute;top:0;left:50%;width:calc(var(--u)*11);height:calc(var(--u)*2.2);background:#14052a;border-radius:50%;transform-origin:0 50%;rotate:var(--a)}
+.drive .car{position:absolute;bottom:22%;left:-45%;width:calc(var(--u)*36);height:calc(var(--u)*14);animation:carin 3.4s cubic-bezier(.2,.6,.3,1) forwards,bump .35s ease-out 3.4s}
+@keyframes carin{to{left:30%}}
+@keyframes bump{40%{rotate:-4deg;translate:0 calc(var(--u)*-1.5)}}
+.car .cb{left:0;right:0;bottom:calc(var(--u)*2.5);height:calc(var(--u)*6.5);background:linear-gradient(#ff5a8f,#d61c5a);border-radius:calc(var(--u)*1.5) calc(var(--u)*3) calc(var(--u)*1) calc(var(--u)*1);box-shadow:0 0 20px #ff2a6d}
+.car .ct{left:calc(var(--u)*10);width:calc(var(--u)*13);bottom:calc(var(--u)*9);height:calc(var(--u)*4.5);background:linear-gradient(#7ff4ff,#3ee8ff);clip-path:polygon(25% 0,85% 0,100% 100%,0 100%);opacity:.9}
+.car i{position:absolute;display:block}
+.car .w{bottom:0;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:radial-gradient(#ddd 0 25%,#111 28%);border:calc(var(--u)*1) dashed #333;animation:spin .25s linear 14}
+.car .w1{left:calc(var(--u)*4)}.car .w2{right:calc(var(--u)*4)}
+.car .av{left:calc(var(--u)*14);bottom:calc(var(--u)*6);z-index:-1;scale:.8}
+.drive .smoke{position:absolute;left:calc(30% + calc(var(--u)*2));bottom:22%;width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#ffffffaa;opacity:0;animation:puff .8s ease-out 3.2s forwards}
+@keyframes puff{0%{opacity:.9;scale:.3}100%{opacity:0;scale:3;translate:calc(var(--u)*-10) calc(var(--u)*-6)}}
+.drive .bill{position:absolute;right:6%;top:12%;padding:calc(var(--u)*2) calc(var(--u)*4);border:calc(var(--u)*.8) solid #00f0ff;box-shadow:0 0 20px #00f0ff,inset 0 0 20px #00f0ff;font-size:calc(var(--u)*6);color:#fff;text-shadow:0 0 10px #ff2a6d,0 0 30px #ff2a6d;opacity:0;animation:flick 1s steps(1) 3.7s forwards;background:#0d0221cc}
+
+/* 4 sky drop */
+.sky{background:linear-gradient(#3ec6ff,#9fe7ff 55%,#ffb3d1 78%)}
+.sky .cloud{position:absolute;width:calc(var(--u)*22);height:calc(var(--u)*7);background:#fff;border-radius:99px;box-shadow:calc(var(--u)*6) calc(var(--u)*-3) 0 calc(var(--u)*1) #fff,calc(var(--u)*-6) calc(var(--u)*-2) 0 #fff;animation:drift 6s linear infinite}
+.sky .c1{left:10%;top:18%}.sky .c2{left:66%;top:30%;animation-duration:8s}
+@keyframes drift{to{translate:calc(var(--u)*-12) 0}}
+.sky .ground{position:absolute;inset:78% 0 0 0;background:linear-gradient(#5ee07a,#2b9e6a);border-top:calc(var(--u)*.6) solid #2b7a4f}
+.sky .drop{position:absolute;left:50%;bottom:110%;translate:-50% 0;animation:fall 3.6s cubic-bezier(.5,0,.9,.9) forwards;z-index:5}
+@keyframes fall{to{bottom:22%}}
+.sky .sway{animation:swing .6s ease-in-out 6 alternate;transform-origin:50% 0}
+@keyframes swing{from{rotate:-14deg}to{rotate:14deg}}
+.sky .chute{width:calc(var(--u)*26);height:calc(var(--u)*12);margin:0 auto;border-radius:calc(var(--u)*13) calc(var(--u)*13) 0 0;background:repeating-linear-gradient(90deg,#ff2a6d 0 calc(var(--u)*4.3),#fff calc(var(--u)*4.3) calc(var(--u)*8.6));animation:deflate .4s 3.6s forwards}
+.sky .strings{width:calc(var(--u)*19);height:calc(var(--u)*9);margin:0 auto;border-left:2px solid #444;border-right:2px solid #444;clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);animation:out .2s 3.6s forwards}
+@keyframes deflate{to{scale:1 .1;translate:0 calc(var(--u)*12);opacity:0}}
+.sky .crate{width:calc(var(--u)*14);height:calc(var(--u)*14);margin:0 auto;background:repeating-linear-gradient(90deg,#c98a4b 0 calc(var(--u)*3),#b5763c calc(var(--u)*3) calc(var(--u)*3.4));box-shadow:inset 0 0 0 calc(var(--u)*.8) #7a4a1e;display:grid;place-items:center;font-size:calc(var(--u)*6);color:#fff;text-shadow:0 2px 0 #7a4a1e}
+.sky .dust{position:absolute;left:50%;bottom:20%;width:calc(var(--u)*30);height:calc(var(--u)*8);translate:-50% 0;border-radius:50%;background:#e8d9b5;opacity:0;animation:dust .8s ease-out 3.6s}
+@keyframes dust{0%{opacity:.9;scale:.3}100%{opacity:0;scale:1.6}}
+.sky .av{left:38%;bottom:22%;animation:panic 3.4s ease-in-out forwards,hop .4s 3.65s 2}
+@keyframes panic{0%{left:38%}20%{left:55%;scale:-1 1}40%{left:40%;scale:1 1}60%{left:56%;scale:-1 1}80%,100%{left:30%;scale:1 1}}
+.sky .av .al,.sky .av .ar{animation:flail .15s 22 alternate,armsup .3s 3.9s forwards}
+.sky .av .ll{animation:sw .2s 17 alternate}.sky .av .lr{animation:sw .2s 17 alternate-reverse}
+
+/* 5 disco */
+.disco{background:radial-gradient(circle at 50% 20%,#3a0d5e,#0d0221 70%)}
+.disco .ball{position:absolute;left:50%;top:-3%;width:calc(var(--u)*14);height:calc(var(--u)*14);translate:-50% 0;border-radius:50%;background:repeating-conic-gradient(#ddd 0 10deg,#888 10deg 20deg),#ccc;box-shadow:0 0 40px #fff8;animation:spin 3s linear infinite}
+.disco .floor{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;display:grid;grid-template-columns:repeat(8,1fr);transform:perspective(300px) rotateX(45deg);transform-origin:50% 100%}
+.disco .floor i{border:1px solid #0d0221;animation:tile .5s steps(1) infinite calc(var(--i)*-.13s)}
+@keyframes tile{0%{background:#ff2a6d}25%{background:#00f0ff}50%{background:#ffd319}75%{background:#7b2ff7}}
+.disco .av{left:42%;bottom:18%;animation:bounce .35s infinite alternate}
+@keyframes bounce{to{translate:0 calc(var(--u)*-1.5)}}
+.disco .av .al{animation:discoL .35s infinite alternate}.disco .av .ar{animation:discoR .35s infinite alternate}
+@keyframes discoL{from{rotate:150deg}to{rotate:40deg}}@keyframes discoR{from{rotate:-30deg}to{rotate:-160deg}}
+.disco .big{position:absolute;left:62%;bottom:18%;width:calc(var(--u)*18);height:calc(var(--u)*18);opacity:0;animation:popin .45s 3.9s forwards}
+.rain{position:absolute;top:-10%;left:calc(var(--r)*100%);font:400 calc(var(--u)*3.6) Bungee,sans-serif;color:#3ee86b;text-shadow:0 0 8px #3ee86b;animation:rainf calc(1.5s + var(--r2)*1.5s) linear infinite calc(var(--r2)*-3s)}
+@keyframes rainf{to{top:110%;rotate:360deg}}
+
+/* 6 claw */
+.claw{background:linear-gradient(#170531,#3b0f5c)}
+.claw .cab{position:absolute;left:24%;top:12%;width:44%;height:76%;background:#ff2a6d;border-radius:calc(var(--u)*2);box-shadow:0 0 30px #ff2a6d;padding:calc(var(--u)*2)}
+.claw .glass{position:relative;width:100%;height:78%;background:linear-gradient(#2b0f4d,#120424);overflow:hidden;border:calc(var(--u)*.6) solid #00f0ff}
+.claw .lbl{text-align:center;color:#ffd319;font-size:calc(var(--u)*4);margin-top:calc(var(--u)*1);text-shadow:0 0 10px #ffd319}
+.claw .rail{position:absolute;top:0;left:0;right:0;height:calc(var(--u)*1.2);background:#00f0ff}
+.claw .arm{position:absolute;left:20%;top:0;width:calc(var(--u)*8);animation:armpath 4.6s ease-in-out forwards}
+.claw .rope{position:absolute;left:50%;bottom:100%;width:calc(var(--u)*.5);height:100vh;background:#ccc;translate:-50% 0}
+.claw .hd2{position:relative;width:calc(var(--u)*8);height:calc(var(--u)*3);background:#c0c8d8;border-radius:calc(var(--u)*1)}
+.claw .hd2::before,.claw .hd2::after{content:"";position:absolute;top:calc(var(--u)*2);width:calc(var(--u)*1.2);height:calc(var(--u)*5);background:#c0c8d8;transform-origin:50% 0}
+.claw .hd2::before{left:0;rotate:25deg;animation:pinch 4.6s forwards}.claw .hd2::after{right:0;rotate:-25deg;animation:pinch2 4.6s forwards}
+@keyframes pinch{0%,30%{rotate:25deg}36%,86%{rotate:-5deg}92%,100%{rotate:30deg}}
+@keyframes pinch2{0%,30%{rotate:-25deg}36%,86%{rotate:5deg}92%,100%{rotate:-30deg}}
+@keyframes armpath{0%,10%{translate:0 0}32%,38%{translate:0 calc(var(--u)*16)}58%{translate:0 calc(var(--u)*3)}62%{translate:calc(var(--u)*-1) calc(var(--u)*3)}66%{translate:calc(var(--u)*1) calc(var(--u)*3)}70%{translate:0 calc(var(--u)*3)}86%,100%{translate:calc(var(--u)*19) calc(var(--u)*3)}}
+.claw .prize{position:absolute;left:20%;top:calc(var(--u)*21);width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*4);animation:prizepath 4.6s ease-in-out forwards}
+@keyframes prizepath{0%,38%{translate:0 0;rotate:0deg}58%{translate:0 calc(var(--u)*-13)}62%{translate:0 calc(var(--u)*-11);rotate:18deg}66%{translate:0 calc(var(--u)*-12);rotate:-10deg}70%{translate:0 calc(var(--u)*-13);rotate:0deg}86%,90%{translate:calc(var(--u)*19) calc(var(--u)*-13)}100%{translate:calc(var(--u)*19) 0}}
+.claw .pile{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*6);background:radial-gradient(circle at 10% 50%,#ffd319 0 calc(var(--u)*2),#0000 calc(var(--u)*2.1)),radial-gradient(circle at 30% 60%,#3ee86b 0 calc(var(--u)*2),#0000 calc(var(--u)*2.1)),radial-gradient(circle at 70% 40%,#7b2ff7 0 calc(var(--u)*2),#0000 calc(var(--u)*2.1)),radial-gradient(circle at 88% 60%,#00f0ff 0 calc(var(--u)*2),#0000 calc(var(--u)*2.1))}
+.claw .av{left:74%;bottom:12%;animation:nerv .12s 20 alternate,hop .35s 4.3s 2}
+@keyframes nerv{to{translate:calc(var(--u)*.4) 0}}
+.claw .av .al,.claw .av .ar{animation:armsup .3s 4.3s forwards}
+
+/* 7 rocket */
+.rocket{background:linear-gradient(#05010f,#1d0840 70%,#3d1060)}
+.rocket .pad{position:absolute;left:0;right:0;bottom:0;height:20%;background:#241038;border-top:3px solid #00f0ff}
+.rocket .rk{position:absolute;left:50%;bottom:20%;width:calc(var(--u)*10);height:calc(var(--u)*32);translate:-50% 0;animation:shake .08s 5 1.9s,blast 1.3s cubic-bezier(.6,0,1,1) 2.4s forwards}
+@keyframes blast{to{bottom:130%}}
+.rk i{position:absolute;display:block}
+.rk .nose{left:0;right:0;top:0;height:calc(var(--u)*8);background:#ff2a6d;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.rk .bod{left:0;right:0;top:calc(var(--u)*8);height:calc(var(--u)*20);background:linear-gradient(90deg,#ddd,#fff 40%,#bbb);display:grid;place-items:center;font:400 calc(var(--u)*4.5) Bungee,sans-serif;color:#1a0636}
+.rk .fin{bottom:calc(var(--u)*4);width:calc(var(--u)*5);height:calc(var(--u)*8);background:#00f0ff}.rk .f1{left:calc(var(--u)*-4);clip-path:polygon(100% 0,100% 100%,0 100%)}.rk .f2{right:calc(var(--u)*-4);clip-path:polygon(0 0,100% 100%,0 100%)}
+.rk .fl{left:calc(var(--u)*2);right:calc(var(--u)*2);top:100%;height:calc(var(--u)*10);background:linear-gradient(#ffd319,#ff6a00 50%,#0000);clip-path:polygon(0 0,100% 0,50% 100%);opacity:0;animation:show .01s 2.1s forwards,flame .08s infinite alternate}
+@keyframes flame{to{scale:1 1.3}}
+.rocket .smk{position:absolute;left:calc(40% + var(--r)*20%);bottom:18%;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:50%;background:#ddd;opacity:0;animation:puff 1.2s ease-out calc(2.2s + var(--i)*.08s) forwards}
+.rocket .cd span{position:absolute;left:0;right:0;top:30%;text-align:center;font:400 calc(var(--u)*16) Bungee,sans-serif;color:#ffd319;text-shadow:0 0 30px #ffd319;opacity:0;animation:slam .6s ease-out forwards}
+.rocket .cd span:nth-child(1){animation-delay:.2s}.rocket .cd span:nth-child(2){animation-delay:.85s}.rocket .cd span:nth-child(3){animation-delay:1.5s}
+.rocket .spark{position:absolute;left:50%;top:32%;width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:hsl(calc(var(--i)*40),100%,60%);box-shadow:0 0 10px currentColor;opacity:0;animation:burst 1s ease-out 3.75s forwards;--a:calc(var(--i)*22.5deg)}
+@keyframes burst{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--u)*-22))}}
+.rocket .bignum{position:absolute;left:0;right:0;top:24%;text-align:center;font:400 calc(var(--u)*14) Bungee,sans-serif;color:#fff;text-shadow:0 0 10px #fff,0 0 30px #ff2a6d,0 0 60px #ff2a6d;opacity:0;animation:popin .4s 4s forwards}
+.rocket .av{left:22%;bottom:20%}.rocket .av .al,.rocket .av .ar{animation:armsup .3s 2.4s forwards}
+
+/* 8 slots */
+.slots{background:radial-gradient(circle at 50% 40%,#4b1670,#0d0221 75%)}
+.slots .mach{position:absolute;left:50%;top:12%;translate:-50% 0;width:calc(var(--u)*56);padding:calc(var(--u)*2);background:linear-gradient(#ff2a6d,#a1124a);border-radius:calc(var(--u)*3);box-shadow:0 0 40px #ff2a6d}
+.slots .top{text-align:center;font-size:calc(var(--u)*5);color:#ffd319;text-shadow:0 0 10px #ffd319;animation:flick 1.5s steps(1) infinite}
+.slots .reels{display:flex;gap:calc(var(--u)*1.5);background:#14052a;padding:calc(var(--u)*1.5);border-radius:calc(var(--u)*1.5);margin-top:calc(var(--u)*1)}
+.slots .reel{flex:1;height:calc(var(--u)*14);overflow:hidden;background:#fff;border-radius:calc(var(--u)*1)}
+.slots .strip{display:flex;flex-direction:column}
+.slots .strip span{height:calc(var(--u)*14);display:grid;place-items:center;font:400 calc(var(--u)*9) Bungee,sans-serif;color:#1a0636}
+.slots .strip span:nth-child(4n+1){color:#1a9e45}.slots .strip span:nth-child(4n+2){color:#d61c5a}
+.slots .r1 .strip{animation:reel .2s linear 12,land .35s ease-out 2.4s forwards}
+.slots .r2 .strip{animation:reel .2s linear 15,land .35s ease-out 3s forwards}
+.slots .r3 .strip{animation:reel .2s linear 19,land .35s ease-out 3.8s forwards}
+@keyframes reel{to{translate:0 -50%}}
+@keyframes land{0%{translate:0 -30%}70%{translate:0 4%}100%{translate:0 0}}
+.slots .win{text-align:center;font-size:calc(var(--u)*6);color:#fff;margin-top:calc(var(--u)*1.5);text-shadow:0 0 10px #fff,0 0 30px #3ee86b;opacity:0;animation:flick 1s steps(1) 4.1s forwards}
+.slots .lever{position:absolute;right:calc(var(--u)*-5);top:calc(var(--u)*8);width:calc(var(--u)*1.5);height:calc(var(--u)*14);background:#ccc;transform-origin:50% 100%;animation:pull .5s ease-in-out .1s}
+.slots .lever::before{content:"";position:absolute;left:50%;top:calc(var(--u)*-3);width:calc(var(--u)*4);height:calc(var(--u)*4);translate:-50% 0;border-radius:50%;background:#ffd319}
+@keyframes pull{50%{rotate:160deg}}
+.slots .coin{position:absolute;left:50%;top:55%;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:radial-gradient(#fff6b0,#ffd319 50%,#c9a000);opacity:0;animation:cashfly 1.2s ease-out calc(4.1s + var(--i)*.04s) forwards}
+.slots .av{left:74%;bottom:6%}.slots .av .al,.slots .av .ar{animation:armsup .3s 4.1s forwards}
+
+/* 9 fishing */
+.fish{background:linear-gradient(#ff8c42,#ff2a6d 35%,#4b1670 62%)}
+.fish .water{position:absolute;inset:68% 0 0 0;background:repeating-linear-gradient(#0000 0 calc(var(--u)*2),#00f0ff33 calc(var(--u)*2) calc(var(--u)*2.4)),linear-gradient(#1a5d9e,#0d2a55);opacity:.92;z-index:4}
+.fish .dock{position:absolute;left:0;width:28%;bottom:31%;height:calc(var(--u)*3);background:#7a4a1e;z-index:5}
+.fish .av{left:12%;bottom:calc(31% + calc(var(--u)*3))}
+.fish .av .ll,.fish .av .lr{rotate:-80deg}.fish .av .al,.fish .av .ar{rotate:-70deg}
+.fish .rod{position:absolute;left:calc(12% + calc(var(--u)*9));bottom:calc(31% + calc(var(--u)*10));width:calc(var(--u)*30);height:calc(var(--u)*.7);background:#3b2410;transform-origin:0 50%;rotate:-28deg;z-index:6;animation:rodpull 4.6s forwards}
+@keyframes rodpull{0%,30%{rotate:-28deg}36%{rotate:-45deg}52%{rotate:-28deg}74%{rotate:-28deg}80%,100%{rotate:-48deg}}
+.fish .clip{position:absolute;left:calc(12% + calc(var(--u)*35));bottom:0;height:calc(31% + calc(var(--u)*19));width:calc(var(--u)*20);translate:-50% 0;overflow:hidden;z-index:3}
+.fish .obj{position:absolute;left:50%;translate:-50% 0;bottom:46%}
+.fish .obj::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:100vh;background:#fff9;translate:-50% 0}
+.fish .bob{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:linear-gradient(#ff2a6d 50%,#fff 50%);animation:bobbing 4.6s forwards}
+@keyframes bobbing{0%{bottom:47%}8%{bottom:45%}16%{bottom:47%}24%{bottom:45%}30%{bottom:38%;opacity:1}33%{opacity:0}72%{opacity:0;bottom:47%}74%{opacity:1;bottom:47%}79%{bottom:36%;opacity:1}82%,100%{opacity:0}}
+.fish .boot{bottom:10%;width:calc(var(--u)*7);height:calc(var(--u)*9);animation:bootpath 4.6s forwards}
+.fish .boot i{position:absolute;display:block;background:#6b4a2a}.fish .boot .b1{left:0;top:0;width:calc(var(--u)*4);height:calc(var(--u)*9)}.fish .boot .b2{left:0;bottom:0;width:calc(var(--u)*7);height:calc(var(--u)*3.5);border-radius:0 calc(var(--u)*2) calc(var(--u)*1) 0}
+@keyframes bootpath{0%,33%{bottom:5%}48%{bottom:62%;rotate:0deg}53%{rotate:25deg}58%{rotate:-25deg;bottom:62%}66%{bottom:-20%}100%{bottom:-20%}}
+.fish .prize{bottom:-30%;width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5);animation:prizeup 4.6s forwards}
+@keyframes prizeup{0%,82%{bottom:-30%}96%,100%{bottom:58%}}
+.fish .huh{position:absolute;left:calc(12% + calc(var(--u)*2));bottom:calc(31% + calc(var(--u)*20));font-size:calc(var(--u)*6);color:#fff;opacity:0;animation:popin .3s 2.3s both,out .2s 3s forwards;z-index:8}
+.fish .splash{position:absolute;left:calc(12% + calc(var(--u)*35));bottom:30%;width:calc(var(--u)*14);height:calc(var(--u)*6);translate:-50% 0;border-radius:50% 50% 0 0;border:calc(var(--u)*.8) solid #fff;border-bottom:0;opacity:0;z-index:7;animation:dust .5s 3.05s}
+
+/* 10 ufo */
+.ufo{background:linear-gradient(#05010f,#14093a 60%,#2b1060)}
+.ufo .field{position:absolute;inset:80% 0 0 0;background:linear-gradient(#1f6e4a,#0f3a26)}
+.ufo .saucer{position:absolute;left:-20%;top:8%;width:calc(var(--u)*30);height:calc(var(--u)*12);z-index:7;animation:ufopath 5s ease-in-out forwards}
+@keyframes ufopath{0%{left:-20%;top:5%}18%{left:20%;top:20%}30%{left:42%;top:10%;translate:0 0}36%,88%{left:50%;top:14%;translate:-50% 0}100%{left:120%;top:-20%;translate:-50% 0}}
+.ufo .dome{position:absolute;left:30%;width:40%;top:0;height:60%;border-radius:50% 50% 0 0;background:radial-gradient(circle at 40% 30%,#bff,#3ee8ff88)}
+.ufo .disk{position:absolute;left:0;right:0;bottom:0;height:55%;border-radius:50%;background:linear-gradient(#c0c8d8,#6c7888);box-shadow:0 0 30px #3ee86b}
+.ufo .lt{position:absolute;bottom:20%;left:15%;right:15%;height:calc(var(--u)*1.4);background:repeating-linear-gradient(90deg,#ffd319 0 calc(var(--u)*1.4),#0000 calc(var(--u)*1.4) calc(var(--u)*4));animation:flick .4s steps(1) infinite}
+.ufo .beam{position:absolute;left:50%;top:calc(14% + calc(var(--u)*11));bottom:20%;width:calc(var(--u)*34);translate:-50% 0;background:linear-gradient(#b6ff7a99,#b6ff7a22);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);opacity:0;animation:beam 5s forwards}
+@keyframes beam{0%,34%{opacity:0}37%{opacity:1}40%{opacity:.6}43%,86%{opacity:1}90%,100%{opacity:0}}
+.ufo .av{left:-12%;bottom:20%;animation:abduct 5s forwards}
+@keyframes abduct{0%{left:-12%}26%{left:calc(50% - calc(var(--u)*5));bottom:20%;rotate:0deg}38%{bottom:20%;rotate:0deg}58%{bottom:52%;rotate:540deg}62%{bottom:52%;rotate:540deg;left:calc(50% - calc(var(--u)*5))}68%{bottom:20%;left:30%;rotate:720deg}72%{bottom:26%}76%,100%{bottom:20%;left:30%;rotate:720deg}}
+.ufo .av .al,.ufo .av .ar{animation:flail .14s 16 alternate 1.9s,armsup .3s 4.4s forwards}
+.ufo .av .ll{animation:sw .3s 4 alternate}.ufo .av .lr{animation:sw .3s 4 alternate-reverse}
+.ufo .ubox{position:absolute;left:50%;bottom:110%;translate:-50% 0;width:calc(var(--u)*14);height:calc(var(--u)*14);font-size:calc(var(--u)*6);animation:boxdown 5s forwards}
+@keyframes boxdown{0%,70%{bottom:62%;opacity:0}72%{opacity:1;bottom:62%}88%,100%{bottom:20%;opacity:1}}
+
+@keyframes show{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -191,11 +447,30 @@ textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospa
 <script>
 {
 const PACKS = window.BOX_BLAST_PACKS || [];
+/* Neon City scenes: each returns the scene markup for box number n */
+const AV = (cls = "") => `<div class="av ${cls}"><i class="hd"></i><i class="tr">$</i><i class="al"></i><i class="ar"></i><i class="ll"></i><i class="lr"></i></div>`;
+const bits = (k, ch, cls) => Array.from({ length: k }, (_, i) => `<span class="${cls}" style="--i:${i};--r:${Math.random().toFixed(2)};--r2:${Math.random().toFixed(2)}">${ch}</span>`).join("");
+const PALM = (left, h) => `<div class="palm" style="left:${left};height:calc(var(--u)*${h})">${[-150, -110, -70, -30, 10].map(a => `<i style="--a:${a}deg"></i>`).join("")}</div>`;
+const SCENES = {
+  heist: n => `<div class="sign">$ CASH $</div><div class="floor"></div><div class="safe"><div class="inside">${bits(16, "$", "cash")}</div><div class="door"><b>${n}</b><i class="dial"></i></div></div>${AV()}<div class="bang">!</div>`,
+  obby: n => `<div class="lava"></div><div class="plat p1"></div><div class="plat p2"></div><div class="plat p3"></div><div class="goal tagbox">${n}</div>${AV()}`,
+  drive: n => `<div class="sun"></div><div class="road"></div><div class="palms">${PALM("6%", 24)}${PALM("14%", 18)}${PALM("80%", 26)}${PALM("90%", 20)}</div><div class="bill">BOX ${n}</div><div class="smoke"></div><div class="car"><i class="ct"></i><i class="cb"></i>${AV()}<i class="w w1"></i><i class="w w2"></i></div>`,
+  skydrop: n => `<div class="cloud c1"></div><div class="cloud c2"></div><div class="ground"></div><div class="dust"></div><div class="drop"><div class="sway"><div class="chute"></div><div class="strings"></div><div class="crate">${n}</div></div></div>${AV()}`,
+  disco: n => `<div class="ball"></div><div class="floor">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join("")}</div>${bits(22, "$", "rain")}${AV()}<div class="big tagbox">${n}</div>`,
+  claw: n => `<div class="cab"><div class="glass"><div class="rail"></div><div class="pile"></div><div class="prize tagbox">${n}</div><div class="arm"><i class="rope"></i><div class="hd2"></div></div></div><div class="lbl">GRAB-O-MATIC</div></div>${AV()}`,
+  rocket: n => `${bits(40, "", "star")}<div class="pad"></div>${bits(10, "", "smk")}<div class="rk"><i class="fl"></i><i class="nose"></i><i class="bod">${n}</i><i class="fin f1"></i><i class="fin f2"></i></div><div class="cd"><span>3</span><span>2</span><span>1</span></div>${bits(16, "", "spark")}<div class="bignum">BOX ${n}</div>${AV()}`,
+  slots: n => { const sym = ["$", "7", "★", "◆"]; const strip = [...sym, ...sym].map(x => `<span>${x}</span>`).join("");
+    return `<div class="mach"><div class="top">$ JACKPOT $</div><div class="reels">${[1, 2, 3].map(k => `<div class="reel r${k}"><div class="strip">${strip}</div></div>`).join("")}</div><div class="win">BOX ${n}</div><i class="lever"></i></div>${bits(18, "", "coin")}${AV()}`; },
+  fishing: n => `<div class="dock"></div>${AV()}<div class="rod"></div><div class="huh">?!</div><div class="clip"><div class="obj bob"></div><div class="obj boot"><i class="b1"></i><i class="b2"></i></div><div class="obj prize tagbox">${n}</div></div><div class="water"></div><div class="splash"></div>`,
+  ufo: n => `${bits(40, "", "star")}<div class="field"></div><div class="beam"></div><div class="saucer"><i class="dome"></i><i class="disk"></i><i class="lt"></i></div>${AV()}<div class="ubox tagbox">${n}</div>`
+};
+
 /* themes: Classic uses the built-in reveals; other themes play video clips.
    Clips are never stored in this repo: the teacher loads the folder once per computer and the browser keeps it.
    A local copy can instead set window.BOX_BLAST_MEDIA with base: "clips/" to read clips sitting beside index.html. */
 const THEMES = {
   classic: { name: "Classic" },
+  neon: { name: "Neon City", look: "neon", reveals: ["heist", "obby", "drive", "skydrop", "disco", "claw", "rocket", "slots", "fishing", "ufo", "neonsign", "blocksmash"], music: "synth" },
   pokemon: { name: "Pokémon", intro: "media1.mp4", pick: ["media2.mp4", "media27.mp4"], end: "media40.mp4", wrong: [],
     fx: {"bad":["media3.mp4","media6.mp4","media12.mp4","media15.mp4","media21.mp4","media28.mp4","media31.mp4"],"good":["media4.mp4","media5.mp4","media7.mp4","media11.mp4","media13.mp4","media14.mp4","media16.mp4","media17.mp4","media19.mp4","media20.mp4","media22.mp4","media23.mp4","media29.mp4","media30.mp4","media33.mp4","media39.mp4"],"steal":["media8.mp4","media25.mp4","media26.mp4"],"swap":["media9.mp4","media10.mp4"],"nuke":["media18.mp4","media37.mp4"],"gift":["media24.mp4"],"big":["media32.mp4","media35.mp4","media36.mp4","media38.mp4"],"bomb":["media34.mp4"]} }
 };
@@ -205,7 +480,7 @@ let MEDIA = null;
 const needed = t => [t.intro, ...(t.pick || []), t.end, ...(t.wrong || []), ...Object.values(t.fx || {}).flat()].filter(Boolean);
 const has = f => !!f && !!MEDIA && (MEDIA.base != null || !!files[f]);
 const mpath = f => MEDIA.base != null ? MEDIA.base + f : files[f] || "";
-function setTheme() { const t = THEMES[cfg.theme]; MEDIA = t && t.fx && (t.base != null || needed(t).some(f => files[f])) ? t : null; }
+function setTheme() { const t = THEMES[cfg.theme]; document.documentElement.dataset.look = t?.look || ""; MEDIA = t && t.fx && (t.base != null || needed(t).some(f => files[f])) ? t : null; }
 const COLORS = ["#F05023","#009682","#F5AA1E","#5BA4E6","#C05BD6"];
 const FX = {
   p50:{k:"gain",t:"+50",d:"50 points. Better than nothing!"}, p100:{k:"gain",t:"+100",d:"100 points"},
@@ -244,6 +519,7 @@ if (!PACKS.some(x => x.id === cfg.pack)) cfg.pack = PACKS[0]?.id;
 const SFX = (() => {
   let ctx = null;
   const ac = () => { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); } if (ctx.state === "suspended") ctx.resume(); return ctx; };
+  const mf = m => 440 * 2 ** ((m - 69) / 12);
   const tone = (f, t0, dur, type = "sine", vol = .25, f2 = null) => {
     const c = ac(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
     o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
@@ -279,9 +555,61 @@ const SFX = (() => {
     countdown() { // heartbeat ticks for 3-2-1, then a brass-style stinger
       [0, 1, 2].forEach(k => { tone(62, .1 + k, .16, "sine", .6); tone(55, .32 + k, .16, "sine", .45); tone(1760, .1 + k, .06, "square", .06); });
       [110, 164.8, 220, 277.2].forEach(f => { tone(f, 3.1, 1.4, "sawtooth", .09); tone(f * 1.006, 3.1, 1.4, "sawtooth", .07); }); },
+    // ---- Neon City scene music (about 5 s each) ----
+    heist() { const B = [40, 43, 45, 46, 45, 43, 40, 38]; for (let k = 0; k < 15; k++) { tone(mf(B[k % 8]), k * .25, .12, "square", .09); if (k % 2) tone(mf(B[k % 8] + 24), k * .25, .08, "triangle", .07); }
+      for (let t = 2.4; t < 3.7; t += .09) noise(t, .02, .25, 6000); tone(180, 3.8, .5, "sawtooth", .07, 110);
+      tone(2093, 4, .1, "square", .1); tone(2637, 4.08, .4, "triangle", .2); for (let i = 0; i < 10; i++) tone(2000 + Math.random() * 1500, 4.1 + i * .05, .08, "square", .04); },
+    obby() { const R = [48, 55, 57, 53]; for (let k = 0; k < 28; k++) { const r = R[(k >> 3) % 4]; tone(mf(r - 12), k * .15, .1, "square", .07); tone(mf(r + [12, 16, 19, 16][k % 4]), k * .15, .1, "triangle", .06); }
+      [.69, 1.7, 2.7].forEach(t => tone(300, t, .25, "square", .1, 900)); tone(900, 3.45, .3, "sine", .14, 400); tone(400, 3.75, .3, "sine", .14, 900); tone(900, 4.05, .3, "sine", .14, 350);
+      [72, 76, 79, 84].forEach((m, i) => tone(mf(m), 4.4 + i * .1, .25, "square", .1)); },
+    drive() { for (let k = 0; k < 7; k++) { tone(60, k * .5, .25, "sine", .5, 40); if (k % 2) noise(k * .5, .18, .35, 5000); }
+      for (let k = 0; k < 14; k++) { tone([55, 55, 43.65, 49][(k >> 2) % 4], k * .25, .2, "sawtooth", .08); }
+      for (let k = 0; k < 27; k++) tone(mf([69, 72, 76, 81][k % 4]), k * .125, .1, "triangle", .04);
+      noise(3.4, .5, .35, 8000); tone(1400, 3.4, .5, "sawtooth", .05, 900); [57, 61, 64, 69].forEach(m => { tone(mf(m), 3.75, 1, "sawtooth", .07); tone(mf(m) * 1.007, 3.75, 1, "square", .04); }); },
+    skydrop() { tone(1800, 0, 3.4, "sine", .1, 300); for (let t = 0; t < 3.4; t += .1) { tone(110, t, .09, "sawtooth", .035); tone(116.5, t, .09, "sawtooth", .03); }
+      for (let t = .2; t < 3.4; t += .4) tone(520, t, .08, "square", .05, 700);
+      tone(90, 3.6, .5, "sine", .6, 35); noise(3.6, .4, .6, 600); tone(200, 3.7, .3, "triangle", .2, 600); [72, 76, 79, 84].forEach((m, i) => tone(mf(m), 3.95 + i * .12, .3, "triangle", .18)); },
+    disco() { for (let k = 0; k < 10; k++) { tone(60, k * .5, .2, "sine", .5, 45); noise(k * .5 + .25, .08, .2, 9000); if (k % 2) noise(k * .5, .12, .35, 3000); }
+      for (let k = 0; k < 20; k++) tone(mf(k % 2 ? 53 : 41), k * .25, .2, "sawtooth", .08);
+      for (let k = 0; k < 4; k++) [65, 69, 72, 76].forEach(m => tone(mf(m), k * 1 + .5, .15, "square", .035));
+      [65, 69, 72, 77].forEach(m => tone(mf(m), 3.9, .8, "sawtooth", .07)); for (let i = 0; i < 8; i++) tone(2000 + i * 200, 3.95 + i * .04, .1, "sine", .05); },
+    claw() { const M = [72, 74, 76, 79, 81, 79, 76, 74]; for (let k = 0; k < 14; k++) tone(mf(M[k % 8]), k * .2, .15, "square", .05);
+      [[.5, 1], [1.8, .9], [3.2, .8]].forEach(([t, d]) => tone(70, t, d, "sawtooth", .05)); noise(1.6, .1, .4, 1500); tone(150, 1.6, .1, "square", .15);
+      tone(523, 2.85, .2, "triangle", .2, 494); tone(440, 3.05, .35, "triangle", .2, 392);
+      tone(90, 4.2, .3, "sine", .5, 40); [76, 79, 84, 88].forEach((m, i) => tone(mf(m), 4.3 + i * .1, .25, "square", .09)); },
+    rocket() { [.2, .85, 1.5].forEach(t => tone(880, t, .15, "square", .1)); tone(1760, 2.1, .3, "square", .1);
+      noise(1.9, 2.6, .7, 400); tone(50, 2, 1.6, "sawtooth", .12, 200);
+      [3.75, 3.9, 4.05].forEach(t => { noise(t, .3, .5, 3000); for (let i = 0; i < 4; i++) tone(1500 + Math.random() * 2000, t + .05 + i * .03, .15, "sine", .05); });
+      [67, 72, 76, 79].forEach((m, i) => tone(mf(m), 4 + i * .1, .4, "triangle", .18)); },
+    slots() { noise(.1, .12, .5, 800); tone(120, .1, .12, "square", .15);
+      for (let t = .3; t < 3.8; t += t < 2.4 ? .07 : t < 3 ? .1 : .14) tone(1500, t, .02, "square", .03);
+      [2.4, 3, 3.8].forEach(t => { tone(200, t, .12, "square", .2, 120); noise(t, .1, .4, 1200); });
+      for (let r = 0; r < 2; r++) [84, 88, 91, 96].forEach((m, i) => tone(mf(m), 4.1 + r * .35 + i * .08, .12, "square", .08));
+      for (let i = 0; i < 12; i++) tone(2200 + Math.random() * 1500, 4.2 + i * .06, .08, "triangle", .06); },
+    fishing() { [67, 71, 74, 71, 69, 72, 76, 72].forEach((m, i) => tone(mf(m), i * .18, .25, "triangle", .12));
+      tone(700, 1.4, .25, "sine", .2, 200); for (let t = 1.6; t < 2.2; t += .05) tone(900, t, .02, "square", .05);
+      tone(392, 2.4, .3, "triangle", .22, 370); tone(370, 2.7, .3, "triangle", .22, 349); tone(349, 3, .5, "triangle", .22, 262);
+      noise(3.05, .5, .5, 2500); tone(700, 3.6, .25, "sine", .2, 200); for (let t = 3.8; t < 4.4; t += .05) tone(900, t, .02, "square", .05);
+      [72, 76, 79, 84].forEach((m, i) => tone(mf(m), 4.45 + i * .1, .3, "triangle", .18)); },
+    ufo() { [[600, 900], [900, 700], [700, 1000], [1000, 800]].forEach(([a, b], i) => tone(a, i * .4, .42, "sine", .1, b));
+      tone(110, 1.8, 2.6, "sawtooth", .05); tone(113, 1.8, 2.6, "sawtooth", .05); tone(300, 1.9, 1, "sine", .1, 1400);
+      tone(1400, 3.1, .3, "sine", .12, 200); tone(150, 3.4, .25, "triangle", .2, 500); [79, 83, 86, 91].forEach((m, i) => tone(mf(m), 4.4 + i * .12, .3, "sine", .14)); },
+    neonsign(d = 4) { // synthwave arpeggio climbing, then a gated snare and a big pad
+      const arp = [220, 261.6, 329.6, 440, 523.3, 659.3]; let t = 0, k = 0;
+      while (t < d - .1) { tone(arp[k % 6] * (1 + Math.floor(k / 12) * .5), t, .14, "sawtooth", .06 + .08 * t / d); t += .125; k++; }
+      tone(55, 0, d, "sawtooth", .08, 110); noise(d, .35, .8, 6000); [220, 277.2, 329.6, 440].forEach(f => { tone(f, d, 1.4, "sawtooth", .07); tone(f * 1.008, d, 1.4, "square", .04); }); },
+    blocksmash(d = 3.4) { // 8-bit climb while the block shakes, then a crunchy smash
+      for (let i = 0; i < 24; i++) tone(200 + i * 45, i * (d - .6) / 24, .09, "square", .07);
+      noise(d - .55, .5, .9, 4000); noise(d - .45, .3, .6, 1500); tone(90, d - .55, .5, "square", .3, 40);
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, d - .3 + i * .07, .2, "square", .1)); },
+    synthbar(i = 0) { // one bar of a looping synthwave groove (about 2.4 s)
+      const roots = [110, 87.3, 130.8, 98], r = roots[i % 4], b = .3;
+      for (let k = 0; k < 8; k++) tone(r, k * b, .26, "sawtooth", .07);
+      [0, 2, 4, 6].forEach(k => tone(60, k * b, .25, "sine", .45, 40)); [2, 6].forEach(k => noise(k * b, .2, .25, 5000));
+      for (let k = 0; k < 16; k++) tone([r * 4, r * 5, r * 6, r * 8][k % 4], k * b / 2, .1, "triangle", .035); },
     win() { [[523, 0], [523, .15], [523, .3], [784, .45], [659, .75], [784, .95], [1047, 1.15]].forEach(([f, t]) => tone(f, t, .35, "triangle", .25)); }
   };
-  return n => { if (cfg.sound !== false) try { S[n] && S[n](); } catch {} };
+  return n => { if (cfg.sound !== false) try { const m = /^synthbar(\d)$/.exec(n); if (m) return S.synthbar(+m[1]); S[n] && S[n](); } catch {} };
 })();
 const fxSound = (fx, c) => fx === "dbl" ? (c && c.flip ? "jackpot" : "bomb") : ({ p500: "jackpot", p1000: "jackpot", x2: "mult", x3: "mult", x5: "mult", bomb: "bomb", nuke: "bomb", m100: "loss", m300: "loss", m500: "loss", half: "loss", topcut: "loss", swap: "swap", steal: "swap", gift: "swap", robin: "swap", party: "jackpot", shield: "mult", extra: "correct" }[fx] || "gain");
 
@@ -334,8 +662,8 @@ function renderSetup() {
       <div class="box"><h3>Timer</h3>${seg("timer", [0,30,45,60,90], v => v ? v + "s" : "Off")}
         <h3 style="margin-top:16px">Wrong answer</h3>${seg("steal", [true,false], v => v ? "Next team can steal" : "Turn passes")}
         <h3 style="margin-top:16px">Sound effects</h3>${seg("sound", [true,false], v => v ? "On" : "Off")}
-        <h3 style="margin-top:16px">Box reveal</h3>${MEDIA ? `<p class="note">The ${esc(MEDIA.name)} theme plays a clip before every box. Switch to Classic for the drumroll, spotlight and countdown reveals.</p>` : seg("suspense", ["random","drumroll","spotlight","countdown","clip","off"], v => ({ random: "Surprise me", drumroll: "Drumroll", spotlight: "Spotlight", countdown: "Countdown", clip: "Your own clip", off: "Instant" })[v])}
-        ${MEDIA ? "" : `<div class="seg clipnote"><button type="button" class="btn alt" id="clipb">${clipURL ? "Change clip" : "Load a clip (video or audio)"}</button>${clipURL ? `<button type="button" class="btn alt" id="clipx">Remove</button>` : ""}</div>
+        <h3 style="margin-top:16px">Box reveal</h3>${THEMES[cfg.theme].reveals && !MEDIA ? `<p class="note">${esc(THEMES[cfg.theme].name)} has 12 game-scene reveals, each with its own music: safe heist, obstacle jump, night drive, sky drop, disco, claw machine, rocket, slot machine, fishing, UFO, neon sign and block smash. ${seg("suspense", ["random", "off"], v => v === "off" ? "Instant" : "On")}</p>` : MEDIA ? `<p class="note">The ${esc(MEDIA.name)} theme plays a clip before every box. Switch to Classic for the drumroll, spotlight and countdown reveals.</p>` : seg("suspense", ["random","drumroll","spotlight","countdown","clip","off"], v => ({ random: "Surprise me", drumroll: "Drumroll", spotlight: "Spotlight", countdown: "Countdown", clip: "Your own clip", off: "Instant" })[v])}
+        ${MEDIA || THEMES[cfg.theme].reveals ? "" : `<div class="seg clipnote"><button type="button" class="btn alt" id="clipb">${clipURL ? "Change clip" : "Load a clip (video or audio)"}</button>${clipURL ? `<button type="button" class="btn alt" id="clipx">Remove</button>` : ""}</div>
         <input type="file" id="clipf" accept="video/*,audio/*" hidden>
         <p class="note">${clipURL ? `Loaded: ${esc(clipName)}. It plays before each box opens (click to skip). Stays in this browser.` : "Suspense before each box opens. Load your own short intro clip from your computer to use “Your own clip”. Only use clips you have the right to show."}</p>`}
         <h3 style="margin-top:16px">Starting points</h3>${seg("start", [0, 500, 1000])}
@@ -405,7 +733,9 @@ function renderSetup() {
   };
 }
 function themeNote() {
-  const t = THEMES[cfg.theme]; if (!t.fx) return `<p class="note">Built-in sounds and reveals. Works anywhere, no files needed.</p>`;
+  const t = THEMES[cfg.theme];
+  if (t.look === "neon") return `<p class="note">An 80s neon night city: sunset, glowing grid, chunky block crates, synth music while teams pick. No files needed.</p>`;
+  if (!t.fx) return `<p class="note">Built-in sounds and reveals. Works anywhere, no files needed.</p>`;
   if (t.base != null) return `<p class="note">Clips load from the folder beside this page.</p>`;
   const all = needed(t), n = all.filter(f => files[f]).length;
   return `<div class="seg clipnote"><button type="button" class="btn ${n ? "alt" : ""}" id="themeb">${n ? "Reload" : "Load"} ${esc(t.name)} clips</button>${n ? `<button type="button" class="btn alt" id="themex">Remove clips</button>` : ""}</div>
@@ -464,13 +794,16 @@ function openBox(i) {
   if (TARGETED.includes(b.res) && S.teams.length > 1) { S.phase = "target"; render(); return; }
   resolve(b, t, null);
 }
-const SUS = { drumroll: 3.4, spotlight: 4, countdown: 3.2 };
+const SUS = { drumroll: 3.4, spotlight: 4, countdown: 3.2 }, SUS2 = { neonsign: 4, blocksmash: 3.4, heist: 5.1, obby: 5, drive: 4.9, skydrop: 4.7, disco: 4.8, claw: 5, rocket: 4.8, slots: 4.9, fishing: 5.1, ufo: 5.1 };
+const SCLASS = { skydrop: "sky", fishing: "fish" };
 let clipURL = null, clipName = "", susT = null;
 function resolve(b, t, target) {
   apply(b.res, t, target);
   let st = cfg.suspense || "off";
   if (st === "random") st = Object.keys(SUS)[Math.random() * 3 | 0];
   if (st === "clip" && !clipURL) st = "drumroll";
+  const th = THEMES[cfg.theme];
+  if (th?.reveals && cfg.suspense !== "off") { if (!bags.__scene?.length) bags.__scene = shuffle(th.reveals); st = bags.__scene.pop(); }
   if (MEDIA) { const f = mediaFor(b.res, S.cur); if (f) { S.cur.clip = f; st = "media"; } }
   if (st === "off") { setTimeout(() => SFX(fxSound(b.res, S.cur)), 450); S.phase = "reveal"; }
   else { S.cur.sus = st; S.phase = "suspense"; }
@@ -548,7 +881,13 @@ function finish() { clearInterval(tick); S.phase = "end"; SFX("win"); render(); 
 
 /* ---------------- render ---------------- */
 let music = null;
+let synth = null;
 function pickMusic(on) {
+  if (THEMES[cfg.theme]?.music === "synth" && !MEDIA) {
+    if (!on || cfg.sound === false) { clearInterval(synth); synth = null; return; }
+    if (synth) return; let bar = 0; SFX("synthbar"); synth = setInterval(() => { bar++; window.SFXbar = bar; SFX("synthbar" + (bar % 4)); }, 2400); return;
+  }
+  clearInterval(synth); synth = null;
   const pk = (MEDIA?.pick || []).filter(has); if (!pk.length) { if (music) { music.pause(); music = null; } return; }
   if (!on || cfg.sound === false) { if (music) { music.pause(); music = null; } return; }
   if (music) return;
@@ -638,9 +977,12 @@ function overlay() {
       <div class="pick">${S.teams.map((x, j) => j === c.answering ? "" : `<button data-tg="${j}" style="--c:${x.c}">${esc(x.name)}${x.shield ? " · shield" : ""}<span>${x.score}</span></button>`).join("")}</div></div></div>`;
   }
   if (S.phase === "suspense") {
-    const t = S.teams[c.answering], b = S.boxes[c.box], st = c.sus, d = SUS[st] || 4;
+    const t = S.teams[c.answering], b = S.boxes[c.box], st = c.sus, d = SUS[st] || SUS2[st] || 4;
     const lab = { drumroll: "Drumroll please…", spotlight: "What's in the box?", countdown: "Revealing in…", clip: "What's in the box?" }[st];
-    const inner = st === "countdown" ? `<div class="ring"></div><div class="num n1">3</div><div class="num n2">2</div><div class="num n3">1</div><div class="lab">${lab}</div>`
+    if (SCENES[st]) return `<div class="ov sus sus-scene" id="sus" style="--c:${t.c};--d:${d}s" role="dialog" aria-label="Box ${b.n} is being revealed"><div class="scn ${SCLASS[st] || st}">${SCENES[st](b.n)}<div class="cap">${esc(t.name)} · Box ${b.n}</div></div><span class="skip" style="z-index:30">Click or press Space to reveal now</span></div>`;
+    const inner = st === "neonsign" ? `<div class="city"></div><div class="stage"><div class="neon">What's inside?</div><div class="cube" style="--s:clamp(130px,16vw,200px)">${"<i>" + b.n + "</i>".repeat(1)}${"<i>?</i>".repeat(5)}</div><div class="neon c" style="font-size:clamp(20px,2.6vw,34px)">${esc(t.name)} · Box ${b.n}</div></div>`
+      : st === "blocksmash" ? `<div class="city"></div><div class="stage"><div class="neon">Smash it!</div><div class="bk">${[0,1,2].flatMap(y => [0,1,2].map(x => `<i style="--x:${x};--y:${y}"></i>`)).join("")}<b>${b.n}</b><span class="crack"></span></div><div class="who2">${esc(t.name)} · Box ${b.n}</div></div>`
+      : st === "countdown" ? `<div class="ring"></div><div class="num n1">3</div><div class="num n2">2</div><div class="num n3">1</div><div class="lab">${lab}</div>`
       : st === "clip" || st === "media" ? `<div class="stage"><video id="clipv" src="${st === "media" ? esc(mpath(c.clip)) : clipURL}" autoplay playsinline></video><div class="who2">${esc(t.name)} · Box ${b.n}</div></div>`
       : `${st === "spotlight" ? `<div class="beam l"></div><div class="beam r"></div>` : ""}<div class="stage">${st === "spotlight" ? `<div class="rays"></div>` : ""}<div class="lab">${lab}</div><div class="bx">${st === "spotlight" ? "<b>?</b>" : b.n}</div><div class="who2">${esc(t.name)} · Box ${b.n}</div></div>`;
     return `<div class="ov sus sus-${st}" id="sus" style="--c:${t.c};--d:${d}s" role="dialog" aria-label="Box ${b.n} is being revealed">${inner}<span class="skip">Click or press Space to reveal now</span></div>`;
@@ -679,7 +1021,7 @@ function bind() {
     on("#sus", endSuspense);
     const st = S.cur.sus, v = $("#clipv");
     if ((st === "clip" || st === "media") && v) { v.muted = cfg.sound === false; v.onended = endSuspense; v.onerror = () => { susT = setTimeout(endSuspense, 600); }; v.play?.().catch(() => {}); susT = setTimeout(endSuspense, 60000); }
-    else { SFX(st === "spotlight" ? "whoosh" : st); susT = setTimeout(endSuspense, (SUS[st] + .35) * 1000); }
+    else { SFX(st === "spotlight" ? "whoosh" : st); susT = setTimeout(endSuspense, ((SUS[st] || SUS2[st] || 4) + .35) * 1000); }
   }
   const tm = $("#tm");
   if (tm) { const upd = () => { const r = Math.max(0, S.timer - Math.floor((Date.now() - S.cur.started) / 1000)); tm.textContent = r ? r + "s" : "Time!"; tm.classList.toggle("low", r <= 5);
