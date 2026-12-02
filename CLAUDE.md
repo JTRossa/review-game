@@ -29,7 +29,8 @@ The engine is finished. **Almost all work in this repo is adding question packs.
    });
    ```
    - `a` is the index of the correct option (0 to 3). The engine **shuffles options every time**, so write the options in any order. Add `keepOrder: true` only when the order matters (for example "Both A and B").
-   - Subject names in use: `GSS (Grade 9)`. Planned: `AP World History`, `History (Grade 10)`, `Maths (Grade 12)`.
+   - Subject names in use: `GSS (Grade 9)`, `History (Grade 10)`, `AP World History`, `Maths (Grade 12)`.
+   - Optional `theme: "neon"` (or any THEMES key) makes the game switch to that theme when the pack is chosen from the menu, opened by its link, or loaded as .json. The teacher can still switch afterward. AP World packs use Neon City.
 3. **Quality rules**
    - 50 to 80 questions, in 5 to 9 topics, so a 30-box board with steals doesn't run out.
    - About a third should be **skills** questions in James's methods for that subject. For GSS: PEE short answers, RAVEN source evaluation (Unit 2 uses RAVEN only; history units use HIPP and RAVEN), command words, describing trends, choosing evidence from an unseen case study, "to what extent" judgments. For AP World: HIPP, contextualization, causation and comparison, thesis choice.

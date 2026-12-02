@@ -516,7 +516,9 @@ const hashPack = decodeURIComponent(location.hash.slice(1));
 let cfg = Object.assign({ pack: PACKS[0]?.id, teams: 4, names: ["Team 1","Team 2","Team 3","Team 4","Team 5"], size: 20, mix: "classic", timer: 0, steal: true, topics: null, sound: true, suspense: "random", music: "nightdrive", start: 1000, theme: window.BOX_BLAST_MEDIA ? "pokemon" : "classic" }, store.get("cfg", {}));
 if (!THEMES[cfg.theme]) cfg.theme = "classic";
 setTheme();
-if (hashPack && PACKS.some(x => x.id === hashPack)) { cfg.pack = hashPack; cfg.topics = null; }
+/* a pack can name its own theme (pack.theme, e.g. "neon"); it is applied when that pack is chosen, and the teacher can still switch */
+function packTheme(id) { const t = PACKS.find(x => x.id === id)?.theme; if (t && THEMES[t]) { cfg.theme = t; setTheme(); } }
+if (hashPack && PACKS.some(x => x.id === hashPack)) { cfg.pack = hashPack; cfg.topics = null; packTheme(hashPack); }
 if (!PACKS.some(x => x.id === cfg.pack)) cfg.pack = PACKS[0]?.id;
 /* maths: text inside \( ... \) is typeset with KaTeX (vendor/katex); everything else is escaped as normal */
 const mx = s => String(s ?? "").split(/(\\\([\s\S]*?\\\))/).map((p, i) => { if (!(i % 2)) return esc(p);
@@ -728,7 +730,7 @@ function renderSetup() {
     msg.textContent = "Saving " + got.length + " clips…"; got.forEach(f => { if (files[f.name]) URL.revokeObjectURL(files[f.name]); files[f.name] = URL.createObjectURL(f); });
     await mediaDB("put", got); setTheme(); renderSetup(); };
   if (tx) tx.onclick = async () => { Object.keys(files).forEach(k => { URL.revokeObjectURL(files[k]); delete files[k]; }); await mediaDB("clear"); setTheme(); renderSetup(); };
-  app.querySelector("#pk").onchange = e => { cfg.pack = e.target.value; cfg.topics = null; save(); try { history.replaceState(null, "", "#" + cfg.pack); } catch {} renderSetup(); };
+  app.querySelector("#pk").onchange = e => { cfg.pack = e.target.value; cfg.topics = null; packTheme(cfg.pack); save(); try { history.replaceState(null, "", "#" + cfg.pack); } catch {} renderSetup(); };
   app.querySelectorAll("[data-topic]").forEach(c => c.onchange = () => { cfg.topics = [...app.querySelectorAll("[data-topic]:checked")].map(x => x.dataset.topic); cfg.topicsPack = cfg.pack; save(); renderSetup(); });
   app.querySelectorAll("[data-name]").forEach(inp => inp.oninput = () => { cfg.names[+inp.dataset.name] = inp.value; save(); });
   app.querySelector("#go").onclick = () => startGame(sel);
@@ -754,7 +756,7 @@ function renderSetup() {
       data.id = data.id || "custom-" + Date.now(); data.title = data.title || file.files[0].name;
       const bad = data.questions.findIndex(q => !q.q || (q.type !== "open" && (!Array.isArray(q.o) || q.o[q.a] === undefined)));
       if (bad > -1) throw new Error("Question " + (bad + 1) + " is missing q, o or a.");
-      PACKS.push(data); cfg.pack = data.id; cfg.topics = null; renderSetup();
+      PACKS.push(data); cfg.pack = data.id; cfg.topics = null; packTheme(data.id); save(); renderSetup();
     } catch (err) { msg.textContent = "Could not load that pack: " + err.message; }
   };
   app.querySelector("#tpl").onclick = () => {
