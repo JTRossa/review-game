@@ -253,7 +253,7 @@ textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospa
 .heist{background:repeating-linear-gradient(#2c1046 0 calc(var(--u)*4),#1d0a31 calc(var(--u)*4) calc(var(--u)*4.5)),#1d0a31}
 .heist .sign{position:absolute;left:8%;top:14%;font-size:calc(var(--u)*7);color:#fff;text-shadow:0 0 8px #3ee86b,0 0 24px #3ee86b;animation:flick 2s steps(1) infinite}
 .heist .floor{position:absolute;inset:75% 0 0 0;background:#12061f;border-top:3px solid #ff2a6d;box-shadow:0 -6px 30px #ff2a6d66}
-.safe{position:absolute;left:58%;bottom:25%;width:calc(var(--u)*19);height:calc(var(--u)*19);background:#4d5a6b;box-shadow:inset 0 0 0 calc(var(--u)*1) #2f3845,0 0 40px #00f0ff44;perspective:700px}
+.safe{position:absolute;left:58%;bottom:25%;width:calc(var(--u)*24);height:calc(var(--u)*24);background:#4d5a6b;box-shadow:inset 0 0 0 calc(var(--u)*1) #2f3845,0 0 40px #00f0ff44;perspective:700px}
 .safe .inside{position:absolute;inset:calc(var(--u)*1.5);background:radial-gradient(#ffd31988,#3a2408 70%)}
 .safe .door{position:absolute;inset:calc(var(--u)*1.5);background:linear-gradient(135deg,#9aa8b8,#6c7888);transform-origin:0 50%;animation:dooropen .5s ease-out 3.8s forwards;z-index:3;display:grid;place-items:center}
 .safe .door b{position:absolute;top:calc(var(--u)*1);left:calc(var(--u)*1.4);font:400 calc(var(--u)*5) Bungee,sans-serif;color:#1a0636}
@@ -286,7 +286,7 @@ textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospa
 .drive .road{position:absolute;inset:70% 0 0 0;background:repeating-linear-gradient(90deg,#00f0ff66 0 2px,#0000 2px 70px),#1a0636;transform:perspective(260px) rotateX(50deg);transform-origin:50% 0;border-top:3px solid #ff2a6d}
 .drive .palms{position:absolute;inset:0;animation:scroll 3.4s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes scroll{from{translate:120vw 0}to{translate:0 0}}
-.palm{position:absolute;bottom:30%;width:calc(var(--u)*1.4);height:calc(var(--u)*19);background:#14052a;border-radius:calc(var(--u)*1)}
+.palm{position:absolute;bottom:30%;width:calc(var(--u)*1.4);height:calc(var(--u)*24);background:#14052a;border-radius:calc(var(--u)*1)}
 .palm i{position:absolute;top:0;left:50%;width:calc(var(--u)*11);height:calc(var(--u)*2.2);background:#14052a;border-radius:50%;transform-origin:0 50%;rotate:var(--a)}
 .drive .car{position:absolute;bottom:22%;left:-45%;width:calc(var(--u)*36);height:calc(var(--u)*14);animation:carin 3.4s cubic-bezier(.2,.6,.3,1) forwards,bump .35s ease-out 3.4s}
 @keyframes carin{to{left:30%}}
@@ -405,7 +405,7 @@ textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,Consolas,monospa
 .fish .av .ll,.fish .av .lr{rotate:-80deg}.fish .av .al,.fish .av .ar{rotate:-70deg}
 .fish .rod{position:absolute;left:calc(12% + calc(var(--u)*9));bottom:calc(31% + calc(var(--u)*10));width:calc(var(--u)*30);height:calc(var(--u)*.7);background:#3b2410;transform-origin:0 50%;rotate:-28deg;z-index:6;animation:rodpull 4.6s forwards}
 @keyframes rodpull{0%,30%{rotate:-28deg}36%{rotate:-45deg}52%{rotate:-28deg}74%{rotate:-28deg}80%,100%{rotate:-48deg}}
-.fish .clip{position:absolute;left:calc(12% + calc(var(--u)*35));bottom:0;height:calc(31% + calc(var(--u)*19));width:calc(var(--u)*20);translate:-50% 0;overflow:hidden;z-index:3}
+.fish .clip{position:absolute;left:calc(12% + calc(var(--u)*35));bottom:0;height:calc(31% + calc(var(--u)*24));width:calc(var(--u)*20);translate:-50% 0;overflow:hidden;z-index:3}
 .fish .obj{position:absolute;left:50%;translate:-50% 0;bottom:46%}
 .fish .obj::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:100vh;background:#fff9;translate:-50% 0}
 .fish .bob{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:50%;background:linear-gradient(#ff2a6d 50%,#fff 50%);animation:bobbing 4.6s forwards}
