@@ -58,51 +58,51 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Cutting the cone and classifying",
-      "q": "Classify the conic \\(4x^2+9y^2-16x+18y-11=0\\).",
+      "q": "What is the eccentricity of every circle?",
       "o": [
-        "Ellipse",
-        "Circle",
-        "Parabola",
-        "Hyperbola"
+        "\\(0\\)",
+        "\\(1\\)",
+        "Between 0 and 1",
+        "Greater than 1"
       ],
       "a": 0,
-      "e": "Both squared terms are there with the same sign but different coefficients (\\(4\\ne 9\\)), so it is an ellipse."
+      "e": "For a circle the foci meet at the centre, so \\(c=0\\) and \\(e=\\dfrac{c}{a}=0\\)."
     },
     {
       "topic": "Cutting the cone and classifying",
-      "q": "Classify the conic \\(3x^2-5y^2+6x-2=0\\).",
+      "q": "What is the eccentricity of every parabola?",
       "o": [
-        "Hyperbola",
-        "Ellipse",
-        "Parabola",
-        "Circle"
+        "\\(1\\)",
+        "\\(0\\)",
+        "Between 0 and 1",
+        "Greater than 1"
       ],
       "a": 0,
-      "e": "The \\(x^2\\) and \\(y^2\\) terms have opposite signs, so it is a hyperbola."
+      "e": "Every point on a parabola is the same distance from the focus and the directrix, so the eccentricity is exactly 1."
     },
     {
       "topic": "Cutting the cone and classifying",
-      "q": "Classify the conic \\(y^2-8x+2y+1=0\\).",
+      "q": "A horizontal plane passes through the vertex of a double cone. What degenerate conic is formed?",
       "o": [
-        "Parabola",
-        "Circle",
-        "Hyperbola",
-        "Ellipse"
+        "A single point",
+        "Two intersecting lines",
+        "A single line",
+        "A circle"
       ],
       "a": 0,
-      "e": "Only one variable is squared (\\(y^2\\), no \\(x^2\\)), so it is a parabola."
+      "e": "This is the degenerate circle: the plane only touches the cone at the vertex."
     },
     {
       "topic": "Cutting the cone and classifying",
-      "q": "Classify the conic \\(2x^2+2y^2-8x+4y-1=0\\).",
+      "q": "An ellipse has eccentricity close to 0. What does it look like?",
       "o": [
-        "Circle",
-        "Ellipse",
-        "Parabola",
-        "Hyperbola"
+        "Almost a circle",
+        "Long and thin",
+        "Almost a parabola",
+        "Two branches"
       ],
       "a": 0,
-      "e": "The \\(x^2\\) and \\(y^2\\) coefficients are equal (both 2), so it is a circle."
+      "e": "\\(e=\\dfrac{c}{a}\\). When \\(e\\) is near 0 the foci are close to the centre, so the ellipse is nearly round."
     },
     {
       "topic": "Cutting the cone and classifying",
@@ -118,39 +118,39 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Circles",
-      "q": "Find the centre and radius of \\((x-3)^2+(y+5)^2=49\\).",
+      "q": "Does the point \\((5,1)\\) lie inside, on or outside the circle \\((x-2)^2+(y+3)^2=25\\)?",
       "o": [
-        "Centre \\((3,-5)\\), radius \\(7\\)",
-        "Centre \\((-3,5)\\), radius \\(7\\)",
-        "Centre \\((3,-5)\\), radius \\(49\\)",
-        "Centre \\((3,5)\\), radius \\(7\\)"
+        "On the circle",
+        "Inside the circle",
+        "Outside the circle",
+        "At the centre"
       ],
       "a": 0,
-      "e": "Standard form is \\((x-h)^2+(y-k)^2=r^2\\), so \\(h=3,\\ k=-5\\) and \\(r=\\sqrt{49}=7\\). Watch for: the signs flip inside the brackets."
+      "e": "Substitute: \\((5-2)^2+(1+3)^2=9+16=25\\), which equals \\(r^2\\), so the point is on the circle."
     },
     {
       "topic": "Circles",
-      "q": "Which is the equation of the circle with centre \\((-2,4)\\) and radius \\(3\\)?",
+      "q": "A circle has its centre at the origin and passes through \\((5,-12)\\). Find its radius.",
       "o": [
-        "\\((x+2)^2+(y-4)^2=9\\)",
-        "\\((x-2)^2+(y+4)^2=9\\)",
-        "\\((x+2)^2+(y-4)^2=3\\)",
-        "\\((x-2)^2+(y-4)^2=9\\)"
+        "\\(13\\)",
+        "\\(17\\)",
+        "\\(7\\)",
+        "\\(169\\)"
       ],
       "a": 0,
-      "e": "Substitute \\(h=-2,\\ k=4,\\ r=3\\): \\((x-(-2))^2+(y-4)^2=3^2\\)."
+      "e": "\\(r=\\sqrt{5^2+(-12)^2}=\\sqrt{169}=13\\)."
     },
     {
       "topic": "Circles",
-      "q": "Complete the square to find the centre and radius of \\(x^2+y^2+8x-2y-8=0\\).",
+      "q": "A circle has centre \\((3,-4)\\) and just touches the \\(x\\)-axis. Find its radius.",
       "o": [
-        "Centre \\((-4,1)\\), radius \\(5\\)",
-        "Centre \\((4,-1)\\), radius \\(5\\)",
-        "Centre \\((-4,1)\\), radius \\(\\sqrt{8}\\)",
-        "Centre \\((-8,2)\\), radius \\(25\\)"
+        "\\(4\\)",
+        "\\(3\\)",
+        "\\(5\\)",
+        "\\(7\\)"
       ],
       "a": 0,
-      "e": "\\((x^2+8x+16)+(y^2-2y+1)=8+16+1\\), so \\((x+4)^2+(y-1)^2=25\\)."
+      "e": "The centre is 4 units below the \\(x\\)-axis, so the radius must be 4 for the circle to touch it."
     },
     {
       "topic": "Circles",
@@ -190,21 +190,21 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Circles",
-      "q": "For what value of \\(k\\) does \\(x^2+y^2-4x+6y+k=0\\) describe a circle with radius 5?",
+      "q": "Two circles have centres 10 units apart. Their radii are 3 and 5. How many points do they share?",
       "o": [
-        "\\(k=-12\\)",
-        "\\(k=12\\)",
-        "\\(k=-38\\)",
-        "\\(k=13\\)"
+        "None",
+        "One",
+        "Two",
+        "Infinitely many"
       ],
       "a": 0,
-      "e": "Completing the square gives \\((x-2)^2+(y+3)^2=13-k\\). We need \\(13-k=25\\), so \\(k=-12\\)."
+      "e": "The radii add to \\(3+5=8\\), which is less than 10, so the circles do not reach each other."
     },
     {
       "topic": "Circles",
       "type": "open",
-      "q": "Find the centre and radius of \\(x^2+y^2-10x+4y+20=0\\). Show your completing the square.",
-      "model": "\\((x^2-10x+25)+(y^2+4y+4)=-20+25+4\\)\n\\((x-5)^2+(y+2)^2=9\\)\nCentre \\((5,-2)\\), radius \\(3\\).\nWatch for: add the same numbers (25 and 4) to both sides."
+      "q": "Write the circle \\((x-1)^2+(y+3)^2=10\\) in general form.",
+      "model": "Expand: \\(x^2-2x+1+y^2+6y+9=10\\).\nCollect terms: \\(x^2+y^2-2x+6y+10-10=0\\).\n\\(x^2+y^2-2x+6y=0\\)\nWatch for: move everything to one side so the right-hand side is 0."
     },
     {
       "topic": "Parabolas",
@@ -256,15 +256,15 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Parabolas",
-      "q": "A parabola has its vertex at the origin, the \\(y\\)-axis as its axis, and passes through \\((6,3)\\). Find its equation.",
+      "q": "A parabola has focus \\((2,0)\\) and directrix \\(x=-2\\). Find its equation.",
       "o": [
-        "\\(x^2=12y\\)",
-        "\\(y^2=12x\\)",
-        "\\(x^2=2y\\)",
-        "\\(x^2=3y\\)"
+        "\\(y^2=8x\\)",
+        "\\(x^2=8y\\)",
+        "\\(y^2=2x\\)",
+        "\\(y^2=-8x\\)"
       ],
       "a": 0,
-      "e": "Use \\(x^2=4py\\): \\(36=4p(3)\\), so \\(4p=12\\)."
+      "e": "The vertex is halfway between focus and directrix, at the origin, so \\(p=2\\). It opens toward the focus (right): \\(y^2=4px=8x\\)."
     },
     {
       "topic": "Parabolas",
@@ -280,21 +280,21 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Parabolas",
-      "q": "A satellite dish is a parabola 8 feet wide and 1 foot deep. How far from the vertex should the receiver (the focus) be placed?",
+      "q": "The point \\((2,4)\\) lies on \\(y^2=8x\\). How far is it from the focus?",
       "o": [
-        "4 feet",
-        "1 foot",
-        "2 feet",
-        "16 feet"
+        "\\(4\\)",
+        "\\(2\\)",
+        "\\(\\sqrt{20}\\)",
+        "\\(6\\)"
       ],
       "a": 0,
-      "e": "Put the vertex at the origin: \\(x^2=4py\\) passes through \\((4,1)\\). \\(16=4p\\), so \\(p=4\\)."
+      "e": "The directrix is \\(x=-2\\), which is 4 units from the point. On a parabola, distance to the focus equals distance to the directrix."
     },
     {
       "topic": "Parabolas",
       "type": "open",
-      "q": "Write the equation of the parabola with vertex \\((2,-3)\\) that opens up and passes through \\((6,1)\\).",
-      "model": "Opens up, so use \\((x-h)^2=4p(y-k)\\): \\((x-2)^2=4p(y+3)\\).\nSubstitute \\((6,1)\\): \\(16=4p(4)\\), so \\(p=1\\).\n\\((x-2)^2=4(y+3)\\)\nWatch for: substitute the point after you put in the vertex, then solve for \\(p\\)."
+      "q": "State the vertex, focus and directrix of \\((x+2)^2=-8(y-1)\\).",
+      "model": "Vertex \\((-2,1)\\).\n\\(4p=-8\\), so \\(p=-2\\). \\(x\\) is squared and \\(p<0\\), so it opens down.\nFocus: 2 units below the vertex, \\((-2,-1)\\).\nDirectrix: 2 units above the vertex, \\(y=3\\).\nWatch for: the focus is inside the curve and the directrix is outside it."
     },
     {
       "topic": "Ellipses",
@@ -322,15 +322,15 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Ellipses",
-      "q": "For \\(\\dfrac{x^2}{16}+\\dfrac{y^2}{36}=1\\), describe the major axis.",
+      "q": "Find the length of the major axis of \\(\\dfrac{x^2}{16}+\\dfrac{y^2}{36}=1\\).",
       "o": [
-        "Vertical, length 12",
-        "Horizontal, length 8",
-        "Vertical, length 6",
-        "Horizontal, length 12"
+        "\\(12\\)",
+        "\\(6\\)",
+        "\\(8\\)",
+        "\\(36\\)"
       ],
       "a": 0,
-      "e": "The larger denominator (36) is under \\(y^2\\), so the major axis is vertical. \\(a=6\\), so the length is \\(2a=12\\)."
+      "e": "The larger denominator is 36, so \\(a=6\\) and the major axis is \\(2a=12\\). Watch for: \\(a\\) is half the axis."
     },
     {
       "topic": "Ellipses",
@@ -382,15 +382,15 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Ellipses",
-      "q": "A semi-elliptical arch is 40 m wide and 12 m high at the centre. How high is the arch 12 m from the centre?",
+      "q": "An elliptical running track is 100 m long and 60 m wide. With the centre at the origin and the long side along the x-axis, which equation models it?",
       "o": [
-        "9.6 m",
-        "7.2 m",
-        "10.8 m",
-        "8 m"
+        "\\(\\dfrac{x^2}{2500}+\\dfrac{y^2}{900}=1\\)",
+        "\\(\\dfrac{x^2}{10000}+\\dfrac{y^2}{3600}=1\\)",
+        "\\(\\dfrac{x^2}{900}+\\dfrac{y^2}{2500}=1\\)",
+        "\\(\\dfrac{x^2}{100}+\\dfrac{y^2}{60}=1\\)"
       ],
       "a": 0,
-      "e": "\\(\\dfrac{x^2}{400}+\\dfrac{y^2}{144}=1\\). At \\(x=12\\): \\(\\dfrac{y^2}{144}=1-\\dfrac{144}{400}=\\dfrac{16}{25}\\), so \\(y=12\\times\\dfrac{4}{5}=9.6\\)."
+      "e": "Halve the length and width: \\(a=50,\\ b=30\\), so \\(a^2=2500\\) and \\(b^2=900\\)."
     },
     {
       "topic": "Ellipses",
@@ -436,27 +436,27 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Hyperbolas",
-      "q": "Describe the hyperbola \\(\\dfrac{y^2}{25}-\\dfrac{x^2}{4}=1\\).",
+      "q": "Find the vertices of \\(\\dfrac{y^2}{25}-\\dfrac{x^2}{4}=1\\).",
       "o": [
-        "Opens up and down, vertices \\((0,\\pm 5)\\)",
-        "Opens left and right, vertices \\((\\pm 5,0)\\)",
-        "Opens up and down, vertices \\((0,\\pm 2)\\)",
-        "Opens left and right, vertices \\((\\pm 2,0)\\)"
+        "\\((0,\\pm 5)\\)",
+        "\\((\\pm 5,0)\\)",
+        "\\((0,\\pm 2)\\)",
+        "\\((\\pm 2,0)\\)"
       ],
       "a": 0,
-      "e": "The positive term is \\(y^2\\), so the branches open up and down, and \\(a=5\\)."
+      "e": "The positive term is \\(y^2\\), so the vertices are on the \\(y\\)-axis, and \\(a=\\sqrt{25}=5\\)."
     },
     {
       "topic": "Hyperbolas",
-      "q": "A hyperbola has vertices \\((0,\\pm 4)\\) and foci \\((0,\\pm 5)\\). Find its equation.",
+      "q": "Find the eccentricity of \\(\\dfrac{x^2}{16}-\\dfrac{y^2}{9}=1\\).",
       "o": [
-        "\\(\\dfrac{y^2}{16}-\\dfrac{x^2}{9}=1\\)",
-        "\\(\\dfrac{x^2}{16}-\\dfrac{y^2}{9}=1\\)",
-        "\\(\\dfrac{y^2}{16}-\\dfrac{x^2}{41}=1\\)",
-        "\\(\\dfrac{y^2}{16}+\\dfrac{x^2}{9}=1\\)"
+        "\\(\\dfrac{5}{4}\\)",
+        "\\(\\dfrac{4}{5}\\)",
+        "\\(\\dfrac{3}{4}\\)",
+        "\\(\\dfrac{\\sqrt{7}}{4}\\)"
       ],
       "a": 0,
-      "e": "\\(a=4,\\ c=5\\), so \\(b^2=c^2-a^2=9\\). The vertices are on the \\(y\\)-axis, so \\(y^2\\) comes first."
+      "e": "\\(c^2=16+9=25\\), so \\(c=5\\) and \\(e=\\dfrac{c}{a}=\\dfrac{5}{4}\\)."
     },
     {
       "topic": "Hyperbolas",
@@ -497,32 +497,32 @@ window.BOX_BLAST_PACKS.push({
     {
       "topic": "Hyperbolas",
       "type": "open",
-      "q": "For \\(\\dfrac{(y-3)^2}{4}-\\dfrac{(x+1)^2}{9}=1\\), state the centre, the vertices and the equations of the asymptotes.",
-      "model": "Centre \\((-1,3)\\). The \\(y\\) term is positive, so it opens up and down with \\(a=2,\\ b=3\\).\nVertices: \\((-1,5)\\) and \\((-1,1)\\).\nAsymptotes: \\(y-3=\\pm\\dfrac{2}{3}(x+1)\\).\nWatch for: when it opens up and down the slope is \\(\\dfrac{a}{b}\\), the number under \\(y\\) over the number under \\(x\\) (square-rooted)."
+      "q": "Explain why the eccentricity of a hyperbola is always greater than 1, but the eccentricity of an ellipse is always less than 1.",
+      "model": "Hyperbola: \\(c^2=a^2+b^2\\), so \\(c^2>a^2\\) and \\(c>a\\). That makes \\(e=\\dfrac{c}{a}>1\\).\nEllipse: \\(c^2=a^2-b^2\\), so \\(c^2<a^2\\) and \\(c<a\\). That makes \\(e=\\dfrac{c}{a}<1\\).\nWatch for: the sign in the \\(a,\\ b,\\ c\\) relation is what decides it."
     },
     {
       "topic": "Mean, variance and standard deviation",
-      "q": "Find the mean of 4, 6, 7, 9, 9.",
+      "q": "Every value in a data set has 5 added to it. What happens to the mean and the standard deviation?",
       "o": [
-        "\\(7\\)",
-        "\\(9\\)",
-        "\\(6.5\\)",
-        "\\(8\\)"
+        "The mean goes up by 5; the standard deviation stays the same",
+        "Both go up by 5",
+        "The mean stays the same; the standard deviation goes up by 5",
+        "Neither changes"
       ],
       "a": 0,
-      "e": "\\(\\dfrac{4+6+7+9+9}{5}=\\dfrac{35}{5}=7\\)."
+      "e": "Adding 5 moves every value along by the same amount, so the centre moves but the spread does not."
     },
     {
       "topic": "Mean, variance and standard deviation",
-      "q": "Find the population variance of 2, 4, 6, 8.",
+      "q": "What is the standard deviation of the data 8, 8, 8, 8, 8?",
       "o": [
-        "\\(5\\)",
-        "\\(\\sqrt{5}\\)",
-        "\\(20\\)",
-        "\\(\\dfrac{20}{3}\\)"
+        "\\(0\\)",
+        "\\(8\\)",
+        "\\(1\\)",
+        "\\(40\\)"
       ],
       "a": 0,
-      "e": "Mean \\(=5\\). Squared deviations: \\(9+1+1+9=20\\). Population variance \\(=\\dfrac{20}{4}=5\\)."
+      "e": "Every value equals the mean, so there is no spread at all."
     },
     {
       "topic": "Mean, variance and standard deviation",
@@ -538,15 +538,15 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Mean, variance and standard deviation",
-      "q": "\\(x\\): 1, 2, 3 with frequencies 3, 4, 3. Find the mean.",
+      "q": "The mean of four numbers is 6. A fifth number, 11, is added. Find the new mean.",
       "o": [
-        "\\(2\\)",
-        "\\(3.33\\)",
+        "\\(7\\)",
+        "\\(8.5\\)",
         "\\(6\\)",
-        "\\(1.8\\)"
+        "\\(6.5\\)"
       ],
       "a": 0,
-      "e": "\\(\\bar{x}=\\dfrac{\\sum fx}{\\sum f}=\\dfrac{3+8+9}{10}=2\\). Watch for: divide by the total frequency, not by the number of columns."
+      "e": "The four numbers total \\(4\\times 6=24\\). New total \\(24+11=35\\), and \\(\\dfrac{35}{5}=7\\)."
     },
     {
       "topic": "Mean, variance and standard deviation",
@@ -574,57 +574,57 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Mean, variance and standard deviation",
-      "q": "For grouped data, which value do you use for the class 20 to 29 when you estimate the mean?",
+      "q": "Why is a mean worked out from grouped data only an estimate?",
       "o": [
-        "The midpoint, \\(24.5\\)",
-        "The lower bound, \\(20\\)",
-        "The upper bound, \\(29\\)",
-        "The class width, \\(10\\)"
+        "The exact values are unknown, so each class is represented by its midpoint",
+        "The frequencies are always rounded",
+        "Grouped data has no mean",
+        "The class widths are always different"
       ],
       "a": 0,
-      "e": "Use the midpoint \\(\\dfrac{20+29}{2}=24.5\\) as \\(x\\), then work out \\(\\sum fx\\) as normal."
+      "e": "We only know how many values fall in each class, not what they are, so the midpoint stands in for every value in that class."
     },
     {
       "topic": "Mean, variance and standard deviation",
       "type": "open",
-      "q": "Find the population variance and standard deviation of 3, 5, 5, 7.",
-      "model": "Mean \\(=\\dfrac{20}{4}=5\\).\n\\(\\sum x^2=9+25+25+49=108\\), so \\(\\sigma^2=\\dfrac{108}{4}-5^2=27-25=2\\).\n\\(\\sigma=\\sqrt{2}\\approx 1.41\\).\nWatch for: square the mean, not the total."
+      "q": "A data set has mean 10 and variance 4. Every value is multiplied by 3. Find the new mean, standard deviation and variance.",
+      "model": "New mean: \\(3\\times 10=30\\).\nOld standard deviation \\(=\\sqrt{4}=2\\), so the new one is \\(3\\times 2=6\\).\nNew variance \\(=6^2=36\\), which is \\(3^2\\times 4\\).\nWatch for: multiplying scales the spread, so the variance goes up by the square of the factor."
     },
     {
       "topic": "Discrete random variables",
-      "q": "\\(X\\) takes values 1, 2, 3, 4 with probabilities 0.2, 0.3, \\(k\\), 0.1. Find \\(k\\).",
+      "q": "\\(X\\) takes the values 1, 2, 3, 4, 5, each with the same probability. Find \\(P(X=3)\\).",
       "o": [
-        "\\(0.4\\)",
-        "\\(0.6\\)",
+        "\\(0.2\\)",
         "\\(0.3\\)",
+        "\\(0.6\\)",
         "\\(0.25\\)"
       ],
       "a": 0,
-      "e": "The probabilities must add to 1: \\(0.2+0.3+k+0.1=1\\), so \\(k=0.4\\)."
+      "e": "Five equally likely values share a total of 1, so each has probability \\(\\dfrac{1}{5}=0.2\\)."
     },
     {
       "topic": "Discrete random variables",
-      "q": "\\(X\\) takes values 0, 1, 2 with probabilities 0.5, 0.3, 0.2. Find \\(E(X)\\).",
+      "q": "\\(E(X)=2\\) and \\(E(X^2)=5\\). Find \\(\\text{Var}(X)\\).",
       "o": [
-        "\\(0.7\\)",
         "\\(1\\)",
-        "\\(0.33\\)",
-        "\\(1.5\\)"
+        "\\(3\\)",
+        "\\(9\\)",
+        "\\(\\sqrt{3}\\)"
       ],
       "a": 0,
-      "e": "\\(E(X)=\\sum xP(X=x)=0(0.5)+1(0.3)+2(0.2)=0.7\\)."
+      "e": "\\(\\text{Var}(X)=E(X^2)-[E(X)]^2=5-2^2=1\\)."
     },
     {
       "topic": "Discrete random variables",
-      "q": "\\(P(X=x)=kx\\) for \\(x=1,2,3,4\\). Find \\(k\\).",
+      "q": "A student says \\(E(X)=2.5\\) for the number of texts she gets in an hour. What does this mean?",
       "o": [
-        "\\(0.1\\)",
-        "\\(0.25\\)",
-        "\\(\\dfrac{1}{4}\\)",
-        "\\(10\\)"
+        "Over many hours, she gets 2.5 texts per hour on average",
+        "She gets exactly 2.5 texts every hour",
+        "2.5 texts is the most likely number",
+        "She never gets more than 2.5 texts"
       ],
       "a": 0,
-      "e": "\\(k+2k+3k+4k=10k=1\\), so \\(k=0.1\\)."
+      "e": "Expected value is a long-run average. It does not have to be a value \\(X\\) can actually take."
     },
     {
       "topic": "Discrete random variables",
@@ -636,7 +636,7 @@ window.BOX_BLAST_PACKS.push({
         "Break even"
       ],
       "a": 0,
-      "e": "Expected winnings \\(=20\\times 0.1=\\$2\\). Take off the \\$4 cost: \\(2-4=-\\$2\\). The game is not fair."
+      "e": "Expected winnings \\(=20\\times 0.1=\\$2\\). Take off the $4 cost: \\(2-4=-\\$2\\). The game is not fair."
     },
     {
       "topic": "Discrete random variables",
@@ -664,15 +664,15 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Discrete random variables",
-      "q": "The probability of winning a prize at a stall is 0.15. A player plays 60 times. What is the expected number of wins?",
+      "q": "A game costs $3 to play. The probability of winning is 0.2. What prize makes the game fair?",
       "o": [
-        "\\(9\\)",
-        "\\(15\\)",
-        "\\(6\\)",
-        "\\(0.15\\)"
+        "$15",
+        "$3",
+        "$0.60",
+        "$12"
       ],
       "a": 0,
-      "e": "Expected frequency \\(=np=60\\times 0.15=9\\)."
+      "e": "Fair means expected winnings equal the cost: \\(0.2\\times\\text{prize}=3\\), so the prize is $15."
     },
     {
       "topic": "Discrete random variables",
@@ -694,27 +694,27 @@ window.BOX_BLAST_PACKS.push({
     },
     {
       "topic": "Binomial distribution",
-      "q": "Which situation can be modeled by a binomial distribution?",
+      "q": "Which of these is one of the conditions for a binomial model?",
       "o": [
-        "Rolling a fair die 12 times and counting the number of sixes",
-        "Rolling a die until a six appears and counting the rolls",
-        "Picking 3 cards from a deck without replacement and counting the hearts",
-        "Measuring the heights of 12 students"
+        "The probability of success is the same on every trial",
+        "Each trial has at least three possible outcomes",
+        "You keep going until the first success",
+        "Each result depends on the one before"
       ],
       "a": 0,
-      "e": "Binomial needs a fixed number of trials, two outcomes, a constant probability and independent trials. The die rolls meet all four."
+      "e": "Binomial needs a fixed number of trials, two outcomes (success or failure), a constant probability, and independent trials."
     },
     {
       "topic": "Binomial distribution",
-      "q": "Each seed has a probability of 0.9 of germinating, independently. 20 seeds are planted and \\(X\\) is the number that germinate. Write the distribution of \\(X\\).",
+      "q": "\\(X\\sim B(n,\\,p)\\) with \\(n=48\\) and mean \\(12\\). Find \\(p\\).",
       "o": [
-        "\\(X\\sim B(20,\\,0.9)\\)",
-        "\\(X\\sim B(0.9,\\,20)\\)",
-        "\\(X\\sim B(20,\\,0.1)\\)",
-        "\\(X\\sim N(20,\\,0.9)\\)"
+        "\\(0.25\\)",
+        "\\(4\\)",
+        "\\(0.75\\)",
+        "\\(0.12\\)"
       ],
       "a": 0,
-      "e": "\\(B(n,p)\\): \\(n\\) is the number of trials (20) and \\(p\\) is the probability of a success (0.9)."
+      "e": "\\(E(X)=np\\), so \\(48p=12\\) and \\(p=0.25\\)."
     },
     {
       "topic": "Binomial distribution",
