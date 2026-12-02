@@ -510,7 +510,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("boxblast:" + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("boxblast:" + k, JSON.stringify(v)); } catch {} } };
 
 const hashPack = decodeURIComponent(location.hash.slice(1));
-let cfg = Object.assign({ pack: PACKS[0]?.id, teams: 4, names: ["Team 1","Team 2","Team 3","Team 4","Team 5"], size: 20, mix: "classic", timer: 0, steal: true, topics: null, sound: true, suspense: "random", start: 1000, theme: window.BOX_BLAST_MEDIA ? "pokemon" : "classic" }, store.get("cfg", {}));
+let cfg = Object.assign({ pack: PACKS[0]?.id, teams: 4, names: ["Team 1","Team 2","Team 3","Team 4","Team 5"], size: 20, mix: "classic", timer: 0, steal: true, topics: null, sound: true, suspense: "random", music: "nightdrive", start: 1000, theme: window.BOX_BLAST_MEDIA ? "pokemon" : "classic" }, store.get("cfg", {}));
 if (!THEMES[cfg.theme]) cfg.theme = "classic";
 setTheme();
 if (hashPack && PACKS.some(x => x.id === hashPack)) { cfg.pack = hashPack; cfg.topics = null; }
@@ -607,9 +607,25 @@ const SFX = (() => {
       for (let k = 0; k < 8; k++) tone(r, k * b, .26, "sawtooth", .07);
       [0, 2, 4, 6].forEach(k => tone(60, k * b, .25, "sine", .45, 40)); [2, 6].forEach(k => noise(k * b, .2, .25, 5000));
       for (let k = 0; k < 16; k++) tone([r * 4, r * 5, r * 6, r * 8][k % 4], k * b / 2, .1, "triangle", .035); },
+    nightdrive(i = 0) { // original slow synthwave loop for down time: A minor, 96 BPM, 4 bars of 2.5 s
+      const c = ac(); if (!c) return; const b = .625, t0 = c.currentTime + .02;
+      const v = (f, at, dur, type, vol, cut = 0, atk = .02) => { const o = c.createOscillator(), g = c.createGain(), t = t0 + at; o.type = type; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + atk); g.gain.setValueAtTime(vol, t + Math.max(atk, dur - .08)); g.gain.linearRampToValueAtTime(0, t + dur);
+        let n = o; if (cut) { const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(cut, t); lp.Q.value = 4; n = o.connect(lp); }
+        n.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05); };
+      const BASS = [45, 41, 38, 40][i % 4];                                   // A, F, D, E
+      const PAD = [[57, 60, 64, 67], [53, 57, 60, 64], [50, 53, 57, 60], [52, 56, 59, 64]][i % 4]; // Am7, Fmaj7, Dm7, E
+      const LEAD = [[76, 0, 1.5], [74, 1.5, .5], [72, 2, 2]], LEAD2 = [[72, 0, 1], [71, 1, 1], [69, 2, 2]], LEAD3 = [[69, 0, 1.5], [72, 1.5, .5], [74, 2, 2]], LEAD4 = [[71, 0, 2], [68, 2, 2]];
+      for (let k = 0; k < 8; k++) { v(mf(BASS), k * b / 2, b / 2 - .04, "sawtooth", .1, 380 + 260 * (k % 2)); v(mf(BASS - 12), k * b / 2, b / 2 - .04, "square", .05, 220); }
+      PAD.forEach(m => { v(mf(m), 0, 4 * b, "sawtooth", .022, 1400, .5); v(mf(m) * 1.006, 0, 4 * b, "sawtooth", .018, 1400, .5); });
+      [LEAD, LEAD2, LEAD3, LEAD4][i % 4].forEach(([m, at, d]) => { v(mf(m), at * b, d * b, "square", .03, 2200, .06); v(mf(m) * 1.004, at * b + .01, d * b, "triangle", .04, 3000, .06); });
+      [0, 2].forEach(k => { const o = c.createOscillator(), g = c.createGain(), t = t0 + k * b; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(40, t + .25);
+        g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .4); });
+      [1, 3].forEach(k => { const at = t0 - c.currentTime + k * b; noise(at, .32, .18, 4200); tone(190, at, .12, "triangle", .08, 140); });
+      for (let k = 0; k < 8; k++) noise(t0 - c.currentTime + k * b / 2 + b / 4, .04, .06, 9000); },
     win() { [[523, 0], [523, .15], [523, .3], [784, .45], [659, .75], [784, .95], [1047, 1.15]].forEach(([f, t]) => tone(f, t, .35, "triangle", .25)); }
   };
-  return n => { if (cfg.sound !== false) try { const m = /^synthbar(\d)$/.exec(n); if (m) return S.synthbar(+m[1]); S[n] && S[n](); } catch {} };
+  return n => { if (cfg.sound !== false) try { const m = /^(synthbar|nightdrive)(\d)$/.exec(n); if (m) return S[m[1]](+m[2]); S[n] && S[n](); } catch {} };
 })();
 const fxSound = (fx, c) => fx === "dbl" ? (c && c.flip ? "jackpot" : "bomb") : ({ p500: "jackpot", p1000: "jackpot", x2: "mult", x3: "mult", x5: "mult", bomb: "bomb", nuke: "bomb", m100: "loss", m300: "loss", m500: "loss", half: "loss", topcut: "loss", swap: "swap", steal: "swap", gift: "swap", robin: "swap", party: "jackpot", shield: "mult", extra: "correct" }[fx] || "gain");
 
@@ -634,6 +650,7 @@ function makeBoxes(n, mixName) {
 
 /* ---------------- setup ---------------- */
 function renderSetup() {
+  stopBg();
   clearInterval(tick);
   const p = pack(), tps = topicsOf(p), saved = store.get("game", null);
   const sel = cfg.topics && cfg.pack === cfg.topicsPack ? tps.filter(t => cfg.topics.includes(t)) : tps;
@@ -662,6 +679,10 @@ function renderSetup() {
       <div class="box"><h3>Timer</h3>${seg("timer", [0,30,45,60,90], v => v ? v + "s" : "Off")}
         <h3 style="margin-top:16px">Wrong answer</h3>${seg("steal", [true,false], v => v ? "Next team can steal" : "Turn passes")}
         <h3 style="margin-top:16px">Sound effects</h3>${seg("sound", [true,false], v => v ? "On" : "Off")}
+        ${MEDIA ? "" : `<h3 style="margin-top:16px">Background music</h3>${seg("music", ["nightdrive", "neon", "own", "off"], v => ({ nightdrive: "Night Drive", neon: "Neon groove", own: "Your own track", off: "Off" })[v])}
+        <div class="seg clipnote"><button type="button" class="btn alt" id="tuneb">${tuneURL ? "Change track" : "Load a track (audio)"}</button>${tuneURL ? `<button type="button" class="btn alt" id="tunex">Remove</button>` : ""}<button type="button" class="btn alt" id="tunet">Preview</button></div>
+        <input type="file" id="tunef" accept="audio/*" hidden>
+        <p class="note">${tuneURL ? `Loaded: ${esc(tuneName)}. Loops quietly while teams answer and pick. Stays in this browser.` : "Loops quietly while teams answer and pick, and stops for the box reveals. Night Drive is a built-in slow synthwave loop. Load your own track from your computer to use “Your own track”. Only use music you have the right to play."}</p>`}
         <h3 style="margin-top:16px">Box reveal</h3>${THEMES[cfg.theme].reveals && !MEDIA ? `<p class="note">${esc(THEMES[cfg.theme].name)} has 12 game-scene reveals, each with its own music: safe heist, obstacle jump, night drive, sky drop, disco, claw machine, rocket, slot machine, fishing, UFO, neon sign and block smash. ${seg("suspense", ["random", "off"], v => v === "off" ? "Instant" : "On")}</p>` : MEDIA ? `<p class="note">The ${esc(MEDIA.name)} theme plays a clip before every box. Switch to Classic for the drumroll, spotlight and countdown reveals.</p>` : seg("suspense", ["random","drumroll","spotlight","countdown","clip","off"], v => ({ random: "Surprise me", drumroll: "Drumroll", spotlight: "Spotlight", countdown: "Countdown", clip: "Your own clip", off: "Instant" })[v])}
         ${MEDIA || THEMES[cfg.theme].reveals ? "" : `<div class="seg clipnote"><button type="button" class="btn alt" id="clipb">${clipURL ? "Change clip" : "Load a clip (video or audio)"}</button>${clipURL ? `<button type="button" class="btn alt" id="clipx">Remove</button>` : ""}</div>
         <input type="file" id="clipf" accept="video/*,audio/*" hidden>
@@ -711,6 +732,12 @@ function renderSetup() {
   const cb = app.querySelector("#clipb"); if (cb) cb.onclick = () => clipf.click();
   if (clipf) clipf.onchange = async () => { const f = clipf.files[0]; if (!f) return; setClip(f); cfg.suspense = "clip"; save(); renderSetup(); await clipDB("put", f); };
   const cx = app.querySelector("#clipx"); if (cx) cx.onclick = async () => { setClip(null); if (cfg.suspense === "clip") cfg.suspense = "random"; save(); renderSetup(); await clipDB("del"); };
+  const tunef = app.querySelector("#tunef");
+  const tb2 = app.querySelector("#tuneb"); if (tb2) tb2.onclick = () => tunef.click();
+  if (tunef) tunef.onchange = async () => { const f = tunef.files[0]; if (!f) return; setTune(f); cfg.music = "own"; save(); renderSetup(); await tuneDB("put", f); };
+  const tx2 = app.querySelector("#tunex"); if (tx2) tx2.onclick = async () => { stopBg(); setTune(null); if (cfg.music === "own") cfg.music = "nightdrive"; save(); renderSetup(); await tuneDB("del"); };
+  const tt = app.querySelector("#tunet"); if (tt) tt.onclick = () => { if (synth || (tune && !tune.paused)) { stopBg(); tt.textContent = "Preview"; return; }
+    const keep = S; S = { phase: "pick" }; pickMusic(true); S = keep; tt.textContent = "Stop preview"; };
   const file = app.querySelector("#file");
   app.querySelector("#ld").onclick = () => file.click();
   file.onchange = async () => {
@@ -825,8 +852,8 @@ function endSuspense() {
   clearTimeout(susT); S.phase = "reveal"; SFX(fxSound(S.cur.res, S.cur)); render();
 }
 /* own clip: kept in this browser (IndexedDB) so it survives a refresh */
-const idb = () => new Promise(res => { try { const r = indexedDB.open("boxblast", 2);
-  r.onupgradeneeded = () => ["clip", "media"].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); });
+const idb = () => new Promise(res => { try { const r = indexedDB.open("boxblast", 3);
+  r.onupgradeneeded = () => ["clip", "media", "tune"].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); });
   r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); } });
 const clipDB = async (mode, val) => { const d = await idb(); if (!d) return null; return new Promise(res => { try {
   const tx = d.transaction("clip", mode ? "readwrite" : "readonly"), os = tx.objectStore("clip");
@@ -838,6 +865,12 @@ const mediaDB = async (mode, list) => { const d = await idb(); if (!d) return nu
   else { const k = os.getAllKeys(), v = os.getAll(); tx.oncomplete = () => res(k.result.map((n, i) => [n, v.result[i]])); tx.onerror = () => res([]); return; }
   tx.oncomplete = () => res(true); tx.onerror = () => res(null); } catch { res(null); } }); };
 mediaDB().then(list => { if (!list?.length) return; list.forEach(([n, f]) => { files[n] = URL.createObjectURL(f); }); setTheme(); if (!S) renderSetup(); });
+const tuneDB = async (mode, val) => { const d = await idb(); if (!d) return null; return new Promise(res => { try {
+  const tx = d.transaction("tune", mode ? "readwrite" : "readonly"), os = tx.objectStore("tune");
+  if (mode === "put") { os.put(val, "t"); tx.oncomplete = () => res(true); } else if (mode === "del") { os.delete("t"); tx.oncomplete = () => res(true); }
+  else { const g = os.get("t"); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); } } catch { res(null); } }); };
+function setTune(file) { if (tuneURL) URL.revokeObjectURL(tuneURL); tuneURL = file ? URL.createObjectURL(file) : null; tuneName = file ? file.name || "your track" : ""; }
+tuneDB().then(f => { if (f) { setTune(f); if (!S) renderSetup(); } });
 function setClip(file) { if (clipURL) URL.revokeObjectURL(clipURL); clipURL = file ? URL.createObjectURL(file) : null; clipName = file ? file.name || "your clip" : ""; }
 clipDB().then(f => { if (f) { setClip(f); if (!S) renderSetup(); } });
 const lead = (ex = -1) => S.teams.reduce((m, x, i) => i !== ex && (m < 0 || x.score > S.teams[m].score) ? i : m, -1);
@@ -881,13 +914,23 @@ function finish() { clearInterval(tick); S.phase = "end"; SFX("win"); render(); 
 
 /* ---------------- render ---------------- */
 let music = null;
-let synth = null;
+let synth = null, synthKind = "";
+let tuneURL = null, tuneName = "", tune = null;
+const DOWN = ["ready", "question", "pick", "reveal", "target"];
+function stopBg() { clearInterval(synth); synth = null; synthKind = ""; if (tune) { tune.pause(); } }
 function pickMusic(on) {
-  if (THEMES[cfg.theme]?.music === "synth" && !MEDIA) {
-    if (!on || cfg.sound === false) { clearInterval(synth); synth = null; return; }
-    if (synth) return; let bar = 0; SFX("synthbar"); synth = setInterval(() => { bar++; window.SFXbar = bar; SFX("synthbar" + (bar % 4)); }, 2400); return;
+  if (!MEDIA) {                                          // Classic and Neon City: background music while nothing else is playing
+    const want = !S || S.rules || S.intro || !DOWN.includes(S.phase) || cfg.sound === false ? "off" : cfg.music === "own" && !tuneURL ? "nightdrive" : cfg.music || "nightdrive";
+    if (want === "off") return stopBg();
+    if (want === "own") { clearInterval(synth); synth = null; synthKind = "";
+      if (!tune || tune.dataset.src !== tuneURL) { if (tune) tune.pause(); tune = new Audio(tuneURL); tune.dataset.src = tuneURL; tune.loop = true; tune.volume = .45; }
+      if (tune.paused) tune.play().catch(() => {}); return; }
+    if (tune) tune.pause();
+    if (synth && synthKind === want) return; clearInterval(synth); synthKind = want;
+    const name = want === "neon" ? "synthbar" : "nightdrive", len = want === "neon" ? 2400 : 2500; let bar = 0; SFX(name + "0");
+    synth = setInterval(() => { bar++; SFX(name + (bar % 4)); }, len); return;
   }
-  clearInterval(synth); synth = null;
+  stopBg();
   const pk = (MEDIA?.pick || []).filter(has); if (!pk.length) { if (music) { music.pause(); music = null; } return; }
   if (!on || cfg.sound === false) { if (music) { music.pause(); music = null; } return; }
   if (music) return;
@@ -1006,7 +1049,7 @@ function bind() {
   on("#undo", undo); on("#rulesb", () => { S.rules = true; render(); }); on("#play", () => { S.rules = false; render(); }); on("#snd", () => { cfg.sound = cfg.sound === false; save(); render(); }); on("#endg", () => { snap(); finish(); });
   on("#askb", ask);
   if (S.intro) { const endIntro = () => { if (!S.intro) return; S.intro = false; render(); }; on("#introv", endIntro); const iv = $("#iv"); if (iv) { iv.muted = cfg.sound === false; iv.onended = endIntro; iv.onerror = endIntro; iv.play?.().catch(() => {}); } }
-  pickMusic(S.phase === "pick" && !S.rules && !S.intro);
+  pickMusic(MEDIA ? S.phase === "pick" && !S.rules && !S.intro : true);
   app.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => choose(+b.dataset.opt));
   app.querySelectorAll("[data-box]").forEach(b => b.onclick = () => openBox(+b.dataset.box));
   app.querySelectorAll("[data-tg]").forEach(b => b.onclick = () => chooseTarget(+b.dataset.tg));
