@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Box Blast Review</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script src="vendor/katex/katex.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800;900&family=Bungee&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +95,8 @@ select option{color:#000}
 .ex{margin-top:18px;padding:14px 18px;border-radius:10px;background:#EEF3F6;border-left:6px solid var(--teal);font-size:18px}
 .ex.bad{border-color:var(--orange)}
 .ex strong{font-family:Mulish,sans-serif}
-.model{white-space:pre-line;font-size:clamp(17px,1.9vw,21px)}
+.model{white-space:pre-line;font-size:clamp(17px,1.9vw,21px);line-height:2.3}
+.katex{font-size:1.08em}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;justify-content:flex-end}
 .acts .l{margin-right:auto}
 .card .btn.alt{color:var(--navy);box-shadow:inset 0 0 0 2px #00285533}
@@ -515,6 +518,9 @@ if (!THEMES[cfg.theme]) cfg.theme = "classic";
 setTheme();
 if (hashPack && PACKS.some(x => x.id === hashPack)) { cfg.pack = hashPack; cfg.topics = null; }
 if (!PACKS.some(x => x.id === cfg.pack)) cfg.pack = PACKS[0]?.id;
+/* maths: text inside \( ... \) is typeset with KaTeX (vendor/katex); everything else is escaped as normal */
+const mx = s => String(s ?? "").split(/(\\\([\s\S]*?\\\))/).map((p, i) => { if (!(i % 2)) return esc(p);
+  try { return window.katex ? katex.renderToString(p.slice(2, -2), { throwOnError: false, macros: { "\\dd": "\\mathrm{d}" } }) : esc(p); } catch { return esc(p); } }).join("");
 /* ---------------- sound (synthesized, works offline) ---------------- */
 const SFX = (() => {
   let ctx = null;
@@ -992,14 +998,14 @@ function overlay() {
     let body;
     if (!open) {
       body = `<div class="opts">${q.o.map((o, i) => { let cls = ""; if (c.chosen.includes(i)) cls = i === q.a ? "right" : "wrong"; else if (c.revealed && c.correct) cls = "dim"; if (c.revealed && c.correct === false && !canSteal() && i === q.a) cls = "right";
-        return `<button class="opt ${cls}" data-opt="${i}" ${c.chosen.includes(i) || c.revealed ? "disabled" : ""}><b>${L[i]}</b><span>${esc(o)}</span></button>`; }).join("")}</div>`;
+        return `<button class="opt ${cls}" data-opt="${i}" ${c.chosen.includes(i) || c.revealed ? "disabled" : ""}><b>${L[i]}</b><span>${mx(o)}</span></button>`; }).join("")}</div>`;
       if (c.revealed) {
         const showAns = c.correct || !canSteal();
-        body += `<div class="ex ${c.correct ? "" : "bad"}"><strong>${c.correct ? "Correct!" : "Not quite."}</strong> ${showAns ? esc(q.e || "") : c.stealing ? "" : "Steal chance for the next team?"}</div>`;
+        body += `<div class="ex ${c.correct ? "" : "bad"}"><strong>${c.correct ? "Correct!" : "Not quite."}</strong> ${showAns ? mx(q.e || "") : c.stealing ? "" : "Steal chance for the next team?"}</div>`;
         if (c.correct === false && c.fail) body += `<video class="fail" src="${esc(mpath(c.fail))}" autoplay loop muted playsinline></video>`;
       }
     } else {
-      body = c.revealed || c.shown ? `<div class="ex"><strong>Model answer</strong><div class="model">${esc(q.model)}</div></div>` : `<p class="note" style="color:#5a6b7a">Teams answer out loud or on whiteboards. Reveal the model answer, then mark it.</p>`;
+      body = c.revealed || c.shown ? `<div class="ex"><strong>Model answer</strong><div class="model">${mx(q.model)}</div></div>` : `<p class="note" style="color:#5a6b7a">Teams answer out loud or on whiteboards. Reveal the model answer, then mark it.</p>`;
     }
     const acts = [];
     if (open && !c.shown) acts.push(`<button class="btn" id="show">Show model answer</button>`);
@@ -1012,7 +1018,7 @@ function overlay() {
     if (!c.revealed && !open) acts.push(`<button class="btn alt l" id="skip">Skip question</button>`);
     return `<div class="ov"><div class="card" style="--c:${t.c}">
       <div class="who"><span style="color:${t.c}">${esc(t.name)}${c.stealing ? " · steal attempt" : ""}</span><span class="tag">${esc(q.topic || "")}</span>${S.timer && !c.revealed ? `<span class="timer" id="tm"></span>` : ""}</div>
-      <h2>${esc(q.q)}</h2>${body}<div class="acts">${acts.join("")}</div></div></div>`;
+      <h2>${mx(q.q)}</h2>${body}<div class="acts">${acts.join("")}</div></div></div>`;
   }
   if (S.phase === "target") {
     const t = S.teams[c.answering], b = S.boxes[c.box], f = FX[b.res];
