@@ -3,7 +3,8 @@
    Packs appear in the setup menu grouped by their "subject" field, in this order. */
 window.BOX_BLAST_MANIFEST = [
   "gss-u2-population.js",
-  "his10-u2-ww1.js"
+  "his10-u2-ww1.js",
+  "math12-s1-review.js"
 ];
 (function () {
   var base = (document.currentScript && document.currentScript.src || "").replace(/manifest\.js.*$/, "");
